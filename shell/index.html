@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Image Studio</title>
+    <link rel="icon" href="/plugins/dsh-gpt-image-playground/app/pwa-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/shell/fonts.css" />
+    <link rel="stylesheet" href="/shell/host.css" />
+    <script src="/shell/host.js" defer></script>
+  </head>
+  <body>
+    <!--
+      Fullscreen (Slides present mode) comes from the allowfullscreen attribute,
+      which every engine honours; "fullscreen" is not repeated in allow="…",
+      because Chrome warns when both are given.
+    -->
+    <!--
+      Served at / by studio-server; its own files live under /shell/ (absolute
+      paths, so the page also works when opened as /shell/). No file here may
+      be named shell.*: the server strips every leading "/shell" from the path,
+      so /shell/shell.css would be looked up as ".css".
+      The host page. It plays the part DeepSeek Harness played for the plugin:
+      it frames the studio and answers its "open host settings" message with the
+      settings panel below. Same origin as the studio, so it can also trim the
+      studio's chrome (see decorateFrame in host.js).
+    -->
+    <iframe
+      id="studio"
+      class="studio-frame"
+      src="/plugins/dsh-gpt-image-playground/app/index.html"
+      title="Image Studio"
+      allow="clipboard-read; clipboard-write"
+      allowfullscreen
+    ></iframe>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <div
+      class="panel"
+      id="settings"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+      hidden
+    >
+      <header class="panel-head">
+        <h1 id="settings-title" class="panel-title">Settings</h1>
+        <button type="button" class="icon-btn" id="settings-close" aria-label="Close settings">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" /></svg>
+        </button>
+      </header>
+
+      <div class="panel-body">
+        <nav class="tabs" role="tablist" aria-label="Settings sections" aria-orientation="vertical">
+          <button type="button" role="tab" id="tab-llm" aria-controls="sec-llm" aria-selected="true">Text model</button>
+          <button type="button" role="tab" id="tab-codex" aria-controls="sec-codex" aria-selected="false" tabindex="-1">Codex CLI</button>
+          <button type="button" role="tab" id="tab-proxy" aria-controls="sec-proxy" aria-selected="false" tabindex="-1">API proxy</button>
+          <button type="button" role="tab" id="tab-backups" aria-controls="sec-backups" aria-selected="false" tabindex="-1">Backups</button>
+          <button type="button" role="tab" id="tab-about" aria-controls="sec-about" aria-selected="false" tabindex="-1">About</button>
+        </nav>
+
+        <div class="sections">
+          <!-- Text model -->
+          <section class="section" role="tabpanel" id="sec-llm" aria-labelledby="tab-llm" tabindex="0">
+            <h2 class="label">Text model</h2>
+            <p class="hint">
+              Runs Assist, prompt ideas, Slides, Campaign and Worksheet planning, and the Agent chat. Any
+              OpenAI-compatible Chat Completions endpoint works.
+            </p>
+            <form id="llm-form" class="form" novalidate>
+              <div class="field">
+                <label for="llm-preset">Provider</label>
+                <select id="llm-preset" class="input">
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </div>
+              <div class="field" id="llm-provider-field">
+                <label for="llm-provider">Provider name</label>
+                <input id="llm-provider" class="input" autocomplete="off" spellcheck="false" placeholder="My provider" />
+              </div>
+              <div class="field">
+                <label for="llm-base">Base URL</label>
+                <input id="llm-base" class="input mono" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/v1" required />
+              </div>
+              <div class="field">
+                <label for="llm-model">Model</label>
+                <input id="llm-model" class="input mono" autocomplete="off" spellcheck="false" placeholder="model-id" required />
+              </div>
+              <div class="field">
+                <label for="llm-key">API key</label>
+                <input id="llm-key" class="input mono" type="password" autocomplete="off" spellcheck="false" aria-describedby="llm-key-hint" />
+                <p class="hint small" id="llm-key-hint">No key saved.</p>
+                <label class="check" id="llm-clear-row" hidden>
+                  <input type="checkbox" id="llm-clear" /> Remove the saved key
+                </label>
+              </div>
+              <details class="more">
+                <summary>Advanced</summary>
+                <div class="field">
+                  <label for="llm-efforts">Reasoning efforts</label>
+                  <input id="llm-efforts" class="input mono" autocomplete="off" spellcheck="false" placeholder="low, medium, high" aria-describedby="llm-efforts-hint" />
+                  <p class="hint small" id="llm-efforts-hint">Least to most, separated by commas. Leave empty if the model takes no reasoning effort.</p>
+                </div>
+                <div class="field">
+                  <label for="llm-headers">Extra headers (JSON)</label>
+                  <textarea id="llm-headers" class="input mono" rows="3" spellcheck="false" placeholder='{"X-Title": "Image Studio"}'></textarea>
+                </div>
+              </details>
+              <!-- Pinned to the bottom of the section, so Save stays in view on short windows. -->
+              <div class="form-foot">
+                <div class="actions">
+                  <button type="submit" class="btn primary" id="llm-save">Save</button>
+                  <button type="button" class="btn" id="llm-test">Test connection</button>
+                </div>
+                <p class="status" id="llm-status" role="status" aria-live="polite"></p>
+                <div class="actions" id="llm-reload-row" hidden>
+                  <button type="button" class="btn" id="llm-reload">Reload the studio</button>
+                  <span class="hint small">The studio reads this setting when it loads. A running generation is lost.</span>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <!-- Codex CLI -->
+          <section class="section" role="tabpanel" id="sec-codex" aria-labelledby="tab-codex" tabindex="0" hidden>
+            <h2 class="label">Codex CLI (ChatGPT subscription)</h2>
+            <p class="hint">
+              Generate images with your ChatGPT plan through the local Codex CLI image tool. Each image takes about
+              1-2 minutes. Used for gallery images, slides and the images the Agent asks for; the Agent conversation
+              itself runs on your text model.
+            </p>
+            <p class="status box" id="codex-status" role="status" aria-live="polite">Checking Codex CLI…</p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="codex-use" disabled>Use Codex CLI</button>
+              <button type="button" class="btn" id="codex-recheck">Check again</button>
+            </div>
+            <form id="codex-form" class="form" novalidate>
+              <div class="field">
+                <label for="codex-bin">Codex binary</label>
+                <input id="codex-bin" class="input mono" autocomplete="off" spellcheck="false" placeholder="Found automatically" aria-describedby="codex-bin-hint" />
+                <p class="hint small" id="codex-bin-hint">Full path to <code>codex</code> (or <code>codex.exe</code>). Leave empty to find it automatically.</p>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn" id="codex-save">Save path</button>
+              </div>
+              <p class="status" id="codex-path-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <!-- API proxy -->
+          <section class="section" role="tabpanel" id="sec-proxy" aria-labelledby="tab-proxy" tabindex="0" hidden>
+            <h2 class="label">Same-origin API proxy</h2>
+            <p class="hint">
+              For image APIs that block browser requests. Enter the real API address below and save. Then set
+              "API URL" in the studio to this proxy address, copied in full:
+            </p>
+            <div class="copy-row">
+              <code class="code" id="proxy-url"></code>
+              <button type="button" class="btn" id="proxy-copy">Copy</button>
+            </div>
+            <form id="proxy-form" class="form" novalidate>
+              <div class="field">
+                <label for="proxy-target">Real API address</label>
+                <input id="proxy-target" class="input mono" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1" />
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn primary" id="proxy-save">Save and reload</button>
+              </div>
+              <p class="status" id="proxy-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <!-- Backups -->
+          <section class="section" role="tabpanel" id="sec-backups" aria-labelledby="tab-backups" tabindex="0" hidden>
+            <h2 class="label">Library backups</h2>
+            <p class="hint">
+              The studio saves backup zips of your library here (avatar menu → Library backup…). Older backups beyond
+              the number to keep are removed.
+            </p>
+            <form id="backup-form" class="form" novalidate>
+              <div class="field">
+                <label for="backup-dir">Backup folder</label>
+                <input id="backup-dir" class="input mono" autocomplete="off" spellcheck="false" aria-describedby="backup-dir-hint" />
+                <p class="hint small" id="backup-dir-hint">A full folder path. Leave empty for the default folder.</p>
+              </div>
+              <div class="field narrow">
+                <label for="backup-keep">Backups to keep</label>
+                <input id="backup-keep" class="input" type="number" min="1" max="100" step="1" inputmode="numeric" />
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn primary" id="backup-save">Save</button>
+                <button type="button" class="btn" id="backup-default">Use default folder</button>
+              </div>
+              <p class="status" id="backup-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <!-- About -->
+          <section class="section" role="tabpanel" id="sec-about" aria-labelledby="tab-about" tabindex="0" hidden>
+            <h2 class="label">About</h2>
+            <dl class="facts">
+              <dt>App</dt>
+              <dd id="about-name">Image Studio</dd>
+              <dt>Version</dt>
+              <dd id="about-version">–</dd>
+              <dt>Data folder</dt>
+              <dd><code class="code" id="about-data">–</code></dd>
+              <dt>Logs</dt>
+              <dd><code class="code" id="about-logs">–</code></dd>
+            </dl>
+            <div class="actions">
+              <button type="button" class="btn" id="about-copy">Copy data folder path</button>
+            </div>
+            <p class="hint small">
+              Your image library lives in this app's web storage. To move it, use avatar menu → Library backup… to
+              export a zip, then restore it on the other computer.
+            </p>
+            <p class="status" id="about-status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download notices from the desktop host (see window.studioHost in host.js). -->
+    <div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+  </body>
+</html>

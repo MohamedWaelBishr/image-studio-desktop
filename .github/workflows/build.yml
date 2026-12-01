@@ -1,0 +1,98 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (universal)
+            os: macos-latest
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+            tauri_target: universal-apple-darwin
+            # Only the .dmg: an uploaded .app folder loses its executable bits.
+            bundle_glob: |
+              target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          - name: Windows (x64)
+            os: windows-latest
+            rust_targets: x86_64-pc-windows-msvc
+            tauri_target: x86_64-pc-windows-msvc
+            bundle_glob: |
+              target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.tauri_target }}
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install the Tauri CLI
+        run: npm ci
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      # Optional signing. With these secrets unset the build is unsigned (see
+      # README: Gatekeeper "Open" and SmartScreen "More info"). They are only
+      # exported when present, because Tauri treats an empty APPLE_CERTIFICATE
+      # as "sign with this certificate".
+      # macOS: APPLE_CERTIFICATE (base64 Developer ID .p12), APPLE_CERTIFICATE_PASSWORD,
+      #        APPLE_SIGNING_IDENTITY; notarization: APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID.
+      # Windows: Tauri signs with bundle.windows.certificateThumbprint or
+      #        bundle.windows.signCommand (tauri.windows.conf.json); import the
+      #        certificate in an extra step here when you have one.
+      - name: Use signing secrets when present
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        # The heredoc form keeps multi-line values (a wrapped base64 certificate)
+        # intact; a plain NAME=value line would end at the first newline.
+        run: |
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            if [ -n "${!name}" ]; then
+              delimiter="EOF_$(openssl rand -hex 16)"
+              { echo "$name<<$delimiter"; printf '%s\n' "${!name}"; echo "$delimiter"; } >> "$GITHUB_ENV"
+            fi
+          done
+
+      - name: Build bundles
+        run: npx tauri build --target ${{ matrix.tauri_target }}
+
+      - name: Upload bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-studio-${{ matrix.tauri_target }}
+          path: ${{ matrix.bundle_glob }}
+          if-no-files-found: error

@@ -1,0 +1,18 @@
+/target
+/target-*
+node_modules/
+/src-tauri/gen/
+.DS_Store
+*.log
+
+# Leftovers from an interrupted frontend sync
+/app.sync-*
+/app.old-*
+
+# Never publish secrets or signing material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx

@@ -1,0 +1,20 @@
+[package]
+name = "studio-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared types for Image Studio: errors, settings, paths, the text-model interface."
+
+[dependencies]
+async-trait.workspace = true
+dirs.workspace = true
+futures.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

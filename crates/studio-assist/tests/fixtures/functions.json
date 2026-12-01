@@ -1,0 +1,1522 @@
+[
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "  Prompt: a cat  "
+  ],
+  "out": "a cat"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "```\nA dog\n```"
+  ],
+  "out": "A dog"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "```JSON\nA dog```"
+  ],
+  "out": "A dog"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "\"quoted\""
+  ],
+  "out": "quoted"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "“curly”"
+  ],
+  "out": "curly"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "'single'"
+  ],
+  "out": "single"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "\"mismatch”"
+  ],
+  "out": "mismatch"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "\""
+  ],
+  "out": "\""
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "Here is your enhanced prompt: x"
+  ],
+  "out": "x"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "here's the prompt for you: y"
+  ],
+  "out": "y"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "Here is: no"
+  ],
+  "out": "no"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "Here is a line\nwith: colon"
+  ],
+  "out": "Here is a line\nwith: colon"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "enhanced prompt  :  z"
+  ],
+  "out": "z"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "Prompts: no prefix"
+  ],
+  "out": "Prompts: no prefix"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   " ﻿ padded  "
+  ],
+  "out": "padded"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   " nel kept"
+  ],
+  "out": " nel kept"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "```a\n```b```"
+  ],
+  "out": "```b"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "``` ```"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"a\": 1}",
+   "{"
+  ],
+  "out": {
+   "a": 1
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "```json\n{\"a\": [1, 2]}\n```",
+   "{"
+  ],
+  "out": {
+   "a": [
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "Sure:\n```json\n{\"a\": 1}\n```\nmore",
+   "{"
+  ],
+  "out": {
+   "a": 1
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "prefix ```\n[1,2]\n```",
+   "["
+  ],
+  "out": [
+   1,
+   2
+  ]
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "```js\r\n{\"a\": 2}\r\n```",
+   "{"
+  ],
+  "out": {
+   "a": 2
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"a\": 1} and {\"b\": 2}",
+   "{"
+  ],
+  "out": null
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "}{",
+   "{"
+  ],
+  "out": null
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "no json",
+   "["
+  ],
+  "out": null
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"a\": \"```x\"}",
+   "{"
+  ],
+  "out": {
+   "a": "```x"
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "[1, 2.50, 1e3, -0, 12345678901234567890]",
+   "["
+  ],
+  "out": [
+   1,
+   2.5,
+   1000,
+   0,
+   12345678901234567000
+  ]
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"dup\": 1, \"x\": 2, \"dup\": 3}",
+   "{"
+  ],
+  "out": {
+   "dup": 3,
+   "x": 2
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"2\": \"b\", \"1\": \"a\", \"z\": 0}",
+   "{"
+  ],
+  "out": {
+   "1": "a",
+   "2": "b",
+   "z": 0
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "  ```\n```\n{\"a\":1}",
+   "{"
+  ],
+  "out": {
+   "a": 1
+  }
+ },
+ {
+  "fn": "parseVariations",
+  "args": [
+   "[\"one long variation here\", \"two\"]"
+  ],
+  "out": [
+   "one long variation here",
+   "two"
+  ]
+ },
+ {
+  "fn": "parseVariations",
+  "args": [
+   "1. first long variation text\n\n2. second long variation text"
+  ],
+  "out": [
+   "first long variation text",
+   "second long variation text"
+  ]
+ },
+ {
+  "fn": "parseVariations",
+  "args": [
+   "[]\n- a variation from the list"
+  ],
+  "out": [
+   "a variation from the list"
+  ]
+ },
+ {
+  "fn": "parseVariations",
+  "args": [
+   "garbage"
+  ],
+  "out": []
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1536x1024"
+  ],
+  "out": "landscape (wide), 3:2"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1024 X 1536"
+  ],
+  "out": "portrait (tall), 2:3"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "16:9"
+  ],
+  "out": "landscape (wide), 16:9"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1:1"
+  ],
+  "out": "square, 1:1"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "7×3"
+  ],
+  "out": "landscape (wide), 7:3"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "auto"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   ""
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "0x5"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "100x"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   " 4 : 3 "
+  ],
+  "out": "landscape (wide), 4:3"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1000000000000000000000x5"
+  ],
+  "out": "landscape (wide), 1e+21:5"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   1024
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   null
+  ],
+  "out": ""
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "size": "1024x1024",
+    "references": 2.9,
+    "referenceRoles": [
+     "subject",
+     "product"
+    ],
+    "lockedStyle": "pastel",
+    "model": "gpt"
+   },
+   {
+    "refs": true
+   }
+  ],
+  "out": "Context:\n- Canvas: square, 1:1. Compose for this shape.\n- 2 reference images are attached (@Image 1, @Image 2). The image model sees them; describe how to use them instead of re-describing what they show.\n- The person said what each image is for (the app tells the image model this separately, so do not repeat it word for word; write the prompt so it agrees): @Image 1 is the subject to keep the same; @Image 2 is a product to reproduce exactly (shape, logo, printed text). Never describe a style or layout image's people, objects or text as things to include.\n- This style is added to the prompt automatically afterwards: \"pastel\". Do not repeat it and do not add a different medium, palette or rendering style that would clash with it.\n- Image model: gpt."
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "size": "1024x1024",
+    "references": 2,
+    "referenceRoles": [
+     "subject"
+    ]
+   },
+   {
+    "refs": false
+   }
+  ],
+  "out": "Context:\n- Canvas: square, 1:1. Compose for this shape."
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   null,
+   {}
+  ],
+  "out": ""
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "references": 20
+   },
+   {}
+  ],
+  "out": "Context:\n- 16 reference images are attached (@Image 1, @Image 2, @Image 3, @Image 4, @Image 5, @Image 6, @Image 7, @Image 8, @Image 9, @Image 10, @Image 11, @Image 12, @Image 13, @Image 14, @Image 15, @Image 16). The image model sees them; describe how to use them instead of re-describing what they show."
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "references": 1,
+    "referenceRoles": [
+     "style",
+     "layout"
+    ]
+   },
+   {}
+  ],
+  "out": "Context:\n- 1 reference image is attached (@Image 1). The image model sees them; describe how to use them instead of re-describing what they show.\n- The person said what each image is for (the app tells the image model this separately, so do not repeat it word for word; write the prompt so it agrees): @Image 1 is a style reference only (look, not content). Never describe a style or layout image's people, objects or text as things to include."
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "lockedStyle": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   {}
+  ],
+  "out": "Context:\n- This style is added to the prompt automatically afterwards: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\". Do not repeat it and do not add a different medium, palette or rendering style that would clash with it."
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "Example: 3/4 + 1/8 = 7/8",
+   []
+  ],
+  "out": {
+   "content": "Example: [Eq 1]",
+   "math": [
+    "3/4 + 1/8 = 7/8"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "Solve x^2 - 5x + 6 = 0 now",
+   []
+  ],
+  "out": {
+   "content": "Solve [Eq 1] now",
+   "math": [
+    "x^2 - 5x + 6 = 0"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "Dates 2020-2024 and 3 - 4 stay",
+   []
+  ],
+  "out": {
+   "content": "Dates 2020-2024 and 3 - 4 stay",
+   "math": []
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "Text / with / slashes and 1/2",
+   []
+  ],
+  "out": {
+   "content": "Text / with / slashes and [Eq 1]",
+   "math": [
+    "1/2"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "Already [Eq 1] and 1/2 + 1/4 = ?",
+   [
+    "1/2+1/4 = ?"
+   ]
+  ],
+  "out": {
+   "content": "Already [Eq 1] and [Eq 1]",
+   "math": [
+    "1/2+1/4 = ?"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "a=1, b=2, c=3, d=4, e=5, f=6, g=7, h=8",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1], [Eq 2], [Eq 3], [Eq 4], [Eq 5], [Eq 6], g=7, h=8",
+   "math": [
+    "a=1",
+    "b=2",
+    "c=3",
+    "d=4",
+    "e=5",
+    "f=6"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "f(x) = 3x + 2 and (x + 1)/(x - 2)",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1] and (x + 1)/(x - 2)",
+   "math": [
+    "f(x) = 3x + 2"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "2 × 3 = 6 and 10 ÷ 2 = 5, x ≤ 4",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1] and [Eq 2], [Eq 3]",
+   "math": [
+    "2 × 3 = 6",
+    "10 ÷ 2 = 5",
+    "x ≤ 4"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "Price 3,50 * 2 = 7,00",
+   []
+  ],
+  "out": {
+   "content": "Price [Eq 1]",
+   "math": [
+    "3,50 * 2 = 7,00"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "abc1/2 stays",
+   []
+  ],
+  "out": {
+   "content": "abc1/2 stays",
+   "math": []
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "Write 3 /4 and 3/ 4",
+   []
+  ],
+  "out": {
+   "content": "Write [Eq 1] and [Eq 1]",
+   "math": [
+    "3 /4"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "sqrt(16) = 4",
+   []
+  ],
+  "out": {
+   "content": "sqrt([Eq 1]",
+   "math": [
+    "16) = 4"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "",
+   []
+  ],
+  "out": {
+   "content": "",
+   "math": []
+  }
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   [
+    "$x^2$",
+    {
+     "expression": " a  =  b "
+    },
+    5,
+    "",
+    "  "
+   ]
+  ],
+  "out": [
+   "x^2",
+   "a = b"
+  ]
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   "  $$y = 2$$  "
+  ],
+  "out": [
+   "$$y = 2$$"
+  ]
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   "   "
+  ],
+  "out": []
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   [
+    1,
+    2,
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ]
+  ],
+  "out": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ]
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   {
+    "expression": "x"
+   }
+  ],
+  "out": []
+ },
+ {
+  "fn": "deckOptions",
+  "args": [
+   {}
+  ],
+  "out": {
+   "count": 20,
+   "aspect": "16:9",
+   "theme": "auto",
+   "consistent": true,
+   "locks": [
+    "background",
+    "palette",
+    "typography",
+    "shapes"
+   ],
+   "style": "",
+   "storyline": "",
+   "density": "balanced",
+   "audience": "",
+   "tone": "",
+   "language": ""
+  }
+ },
+ {
+  "fn": "deckOptions",
+  "args": [
+   {
+    "count": 7.5,
+    "aspect": "9:16",
+    "theme": "paper",
+    "consistent": 0,
+    "locks": {
+     "typography": false
+    },
+    "style": "  s ",
+    "storyline": "talk",
+    "density": "minimal",
+    "audience": "a",
+    "tone": "t",
+    "language": "l"
+   }
+  ],
+  "out": {
+   "count": 8,
+   "aspect": "9:16",
+   "theme": "paper",
+   "consistent": true,
+   "locks": [
+    "background",
+    "palette",
+    "shapes"
+   ],
+   "style": "s",
+   "storyline": "talk",
+   "density": "minimal",
+   "audience": "a",
+   "tone": "t",
+   "language": "l"
+  }
+ },
+ {
+  "fn": "deckOptions",
+  "args": [
+   {
+    "count": "abc",
+    "aspect": 1,
+    "theme": "constructor",
+    "locks": null
+   }
+  ],
+  "out": {
+   "count": 20,
+   "aspect": "16:9",
+   "theme": "auto",
+   "consistent": true,
+   "locks": [
+    "background",
+    "palette",
+    "typography",
+    "shapes"
+   ],
+   "style": "",
+   "storyline": "",
+   "density": "balanced",
+   "audience": "",
+   "tone": "",
+   "language": ""
+  }
+ },
+ {
+  "fn": "campaignOptions",
+  "args": [
+   {}
+  ],
+  "out": {
+   "formats": [
+    "post",
+    "story",
+    "portrait",
+    "banner",
+    "thumbnail"
+   ],
+   "tone": "auto",
+   "brand": "",
+   "cta": "",
+   "style": "",
+   "language": ""
+  }
+ },
+ {
+  "fn": "campaignOptions",
+  "args": [
+   {
+    "formats": [
+     "story",
+     "story",
+     "header"
+    ],
+    "tone": "playful",
+    "brand": "B",
+    "cta": "C",
+    "style": "S",
+    "language": "L"
+   }
+  ],
+  "out": {
+   "formats": [
+    "story",
+    "header"
+   ],
+   "tone": "playful",
+   "brand": "B",
+   "cta": "C",
+   "style": "S",
+   "language": "L"
+  }
+ },
+ {
+  "fn": "campaignOptions",
+  "args": [
+   {
+    "formats": [
+     "x"
+    ],
+    "tone": "nope"
+   }
+  ],
+  "out": {
+   "formats": [
+    "post",
+    "story",
+    "portrait",
+    "banner",
+    "thumbnail"
+   ],
+   "tone": "auto",
+   "brand": "",
+   "cta": "",
+   "style": "",
+   "language": ""
+  }
+ },
+ {
+  "fn": "worksheetOptions",
+  "args": [
+   {}
+  ],
+  "out": {
+   "pages": 2,
+   "language": "English",
+   "title": "",
+   "subtitle": ""
+  }
+ },
+ {
+  "fn": "worksheetOptions",
+  "args": [
+   {
+    "pages": "3"
+   }
+  ],
+  "out": {
+   "pages": 3,
+   "language": "English",
+   "title": "",
+   "subtitle": ""
+  }
+ },
+ {
+  "fn": "worksheetOptions",
+  "args": [
+   {
+    "pages": -2,
+    "language": "German",
+    "title": "T",
+    "subtitle": "S"
+   }
+  ],
+  "out": {
+   "pages": 1,
+   "language": "German",
+   "title": "T",
+   "subtitle": "S"
+  }
+ },
+ {
+  "fn": "worksheetOptions",
+  "args": [
+   {
+    "pages": "x"
+   }
+  ],
+  "out": {
+   "pages": 2,
+   "language": "English",
+   "title": "",
+   "subtitle": ""
+  }
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "```json\n```"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   " ```x"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "Here’s: x"
+  ],
+  "out": "Here’s: x"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "HERE IS THE PROMPT: X"
+  ],
+  "out": "X"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "prompt:\n\nX"
+  ],
+  "out": "X"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "\"a\"\n"
+  ],
+  "out": "a"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "«x»"
+  ],
+  "out": "«x»"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "''"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "\"\""
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "\"“"
+  ],
+  "out": "\"“"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "Prompt：x"
+  ],
+  "out": "Prompt：x"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "```\n```\n```"
+  ],
+  "out": "```"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "``````"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "````"
+  ],
+  "out": "`"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "x```"
+  ],
+  "out": "x"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "```x\n"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "﻿```js\ny\n```﻿"
+  ],
+  "out": "y"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "  here is  :  z"
+  ],
+  "out": "z"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "Translation:: double"
+  ],
+  "out": ": double"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "\"😀\""
+  ],
+  "out": "😀"
+ },
+ {
+  "fn": "cleanPrompt",
+  "args": [
+   "“a\n\nb”"
+  ],
+  "out": "a\n\nb"
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"a\": \"x\\ud83d y\", \"b\": \"\\ud83d\\ude00\", \"c\": \"\\udc00\\ud800\"}",
+   "{"
+  ],
+  "out": {
+   "a": "x� y",
+   "b": "😀",
+   "c": "��"
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"a\": \"\\\\ud83d\"}",
+   "{"
+  ],
+  "out": {
+   "a": "\\ud83d"
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "[1, 2,]",
+   "["
+  ],
+  "out": null
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "```json\n```json\n[1]\n```\n```",
+   "["
+  ],
+  "out": [
+   1
+  ]
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"a\": 1} ```",
+   "{"
+  ],
+  "out": {
+   "a": 1
+  }
+ },
+ {
+  "fn": "parseJsonAnswer",
+  "args": [
+   "{\"__proto__\": 1, \"b\": 2}",
+   "{"
+  ],
+  "out": {
+   "__proto__": 1,
+   "b": 2
+  }
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "१०२४x७६८"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1024x768\n"
+  ],
+  "out": "landscape (wide), 4:3"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1024 x 768"
+  ],
+  "out": "landscape (wide), 4:3"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1024 x 768 px"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "+1024x768"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1e3x5"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "00x5"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "3x0"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "٣x٤"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "　 16 : 9 ﻿"
+  ],
+  "out": "landscape (wide), 16:9"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "16:9:4"
+  ],
+  "out": ""
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "9007199254740993x3"
+  ],
+  "out": "landscape (wide), 9007199254740992:3"
+ },
+ {
+  "fn": "describeSize",
+  "args": [
+   "1x9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+  ],
+  "out": "portrait (tall), 1:Infinity"
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "f(😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀) = 3",
+   []
+  ],
+  "out": {
+   "content": "f(😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀) = 3",
+   "math": []
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "g(😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀) = 4",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1]",
+   "math": [
+    "g(😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀) = 4"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "h(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) = 5",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1]",
+   "math": [
+    "h(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) = 5"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "k(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) = 6",
+   []
+  ],
+  "out": {
+   "content": "k(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) = 6",
+   "math": []
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "😀1/2 + 1/4 = 3/4😀",
+   []
+  ],
+  "out": {
+   "content": "😀[Eq 1]😀",
+   "math": [
+    "1/2 + 1/4 = 3/4"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "1 / 2 = 0.5 and 3 / 4 = ?",
+   []
+  ],
+  "out": {
+   "content": "1 / [Eq 1] and 3 / [Eq 2]",
+   "math": [
+    "2 = 0.5",
+    "4 = ?"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "x = 1 and x=1 and x = 1",
+   [
+    "x=1"
+   ]
+  ],
+  "out": {
+   "content": "[Eq 1] and [Eq 1] and [Eq 1]",
+   "math": [
+    "x=1"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "1+1=2, 2+2=4, 3+3=6, 4+4=8, 5+5=10, 6+6=12, 7+7=14",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1], [Eq 2], [Eq 3], [Eq 4], [Eq 5], [Eq 6], 7+7=14",
+   "math": [
+    "1+1=2",
+    "2+2=4",
+    "3+3=6",
+    "4+4=8",
+    "5+5=10",
+    "6+6=12"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "(-3)^2 = 9 and 2^(-1) = 1/2 and -(x+1) = 0",
+   []
+  ],
+  "out": {
+   "content": "(-3)^[Eq 1] and [Eq 2] and -[Eq 3]",
+   "math": [
+    "2 = 9",
+    "2^(-1) = 1/2",
+    "(x+1) = 0"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "½ + ¼ = ¾ and x² + 1 = 5",
+   []
+  ],
+  "out": {
+   "content": "½ + ¼ = ¾ and x² + [Eq 1]",
+   "math": [
+    "1 = 5"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "A1/2 and 1/2B and _1/2_",
+   []
+  ],
+  "out": {
+   "content": "A1/2 and 1/2B and _[Eq 1]_",
+   "math": [
+    "1/2"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "1/2/3/4/5/6/7/8 = ?",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1]",
+   "math": [
+    "1/2/3/4/5/6/7/8 = ?"
+   ]
+  }
+ },
+ {
+  "fn": "liftMath",
+  "args": [
+   "2 (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) = 4",
+   []
+  ],
+  "out": {
+   "content": "[Eq 1]",
+   "math": [
+    "2 (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) (ab) = 4"
+   ]
+  }
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   [
+    "$$$",
+    "$ x $",
+    "a b",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    {
+     "expression": 5
+    }
+   ]
+  ],
+  "out": [
+   "x",
+   "a b",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx�"
+  ]
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   "　"
+  ],
+  "out": []
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   "$ $"
+  ],
+  "out": []
+ },
+ {
+  "fn": "mathList",
+  "args": [
+   [
+    null,
+    true,
+    [
+     "x"
+    ]
+   ]
+  ],
+  "out": []
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "references": "Infinity",
+    "referenceRoles": [
+     [
+      "subject"
+     ],
+     5,
+     "style"
+    ]
+   },
+   {}
+  ],
+  "out": "Context:\n- 16 reference images are attached (@Image 1, @Image 2, @Image 3, @Image 4, @Image 5, @Image 6, @Image 7, @Image 8, @Image 9, @Image 10, @Image 11, @Image 12, @Image 13, @Image 14, @Image 15, @Image 16). The image model sees them; describe how to use them instead of re-describing what they show.\n- The person said what each image is for (the app tells the image model this separately, so do not repeat it word for word; write the prompt so it agrees): @Image 1 is the subject to keep the same; @Image 3 is a style reference only (look, not content). Never describe a style or layout image's people, objects or text as things to include."
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "references": "0x2",
+    "referenceRoles": [
+     "edit",
+     "edit"
+    ]
+   },
+   {
+    "refs": 0
+   }
+  ],
+  "out": ""
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "references": [
+     3
+    ],
+    "lockedStyle": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀",
+    "model": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀"
+   },
+   {}
+  ],
+  "out": "Context:\n- 3 reference images are attached (@Image 1, @Image 2, @Image 3). The image model sees them; describe how to use them instead of re-describing what they show.\n- This style is added to the prompt automatically afterwards: \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx�\". Do not repeat it and do not add a different medium, palette or rendering style that would clash with it.\n- Image model: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx�."
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   {
+    "references": -0.5,
+    "size": 7
+   },
+   {}
+  ],
+  "out": ""
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   "a string",
+   {}
+  ],
+  "out": ""
+ },
+ {
+  "fn": "contextBlock",
+  "args": [
+   [
+    1,
+    2
+   ],
+   {}
+  ],
+  "out": ""
+ }
+]

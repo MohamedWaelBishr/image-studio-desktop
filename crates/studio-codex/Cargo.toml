@@ -1,0 +1,19 @@
+[package]
+name = "studio-codex"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Codex CLI runner: image generation and JSON vision checks on the user's ChatGPT plan (port of lib/codex.js, lib/vision.js)."
+
+[dependencies]
+studio-core.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp", "Win32_Security"] }

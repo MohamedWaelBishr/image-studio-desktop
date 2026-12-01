@@ -1,0 +1,44 @@
+[package]
+name = "image-studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# Tauri 2.12 needs a newer compiler than the rest of the workspace.
+rust-version = "1.90"
+description = "Image Studio desktop app: a Tauri window around the local studio server."
+default-run = "image-studio"
+
+[lib]
+name = "image_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "image-studio"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+studio-core.workspace = true
+studio-server.workspace = true
+anyhow.workspace = true
+dirs.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+studio-media.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender = "0.2"
+url = "2"
+tauri = { version = "2.12", features = [] }
+tauri-plugin-dialog = "2.8"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2.5"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+# `tauri dev` and `tauri build` toggle this; it switches the app to the bundled frontendDist.
+custom-protocol = ["tauri/custom-protocol"]

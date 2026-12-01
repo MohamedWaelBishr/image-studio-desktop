@@ -1,0 +1,43 @@
+[package]
+name = "studio-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Local HTTP host for the Image Studio web app: serves the app and every route the DeepSeek Harness plugin served."
+
+[[bin]]
+name = "studio-server"
+path = "src/bin/studio-server.rs"
+
+[dependencies]
+studio-core.workspace = true
+studio-llm.workspace = true
+studio-assist.workspace = true
+studio-codex.workspace = true
+studio-media.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+base64.workspace = true
+bytes.workspace = true
+futures.workspace = true
+http-body-util.workspace = true
+mime_guess.workspace = true
+multer = "3"
+percent-encoding = "2"
+regex.workspace = true
+reqwest.workspace = true
+rust-embed.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+whoami.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+axum = { workspace = true, features = ["multipart"] }
+tempfile.workspace = true

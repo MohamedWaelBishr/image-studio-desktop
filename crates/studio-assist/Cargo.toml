@@ -1,0 +1,19 @@
+[package]
+name = "studio-assist"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Prompt tools: Enhance, Ideas, Surprise me, Slides/Campaign/Worksheet planning (port of lib/assist.js, deck.js, campaign.js, worksheet.js)."
+
+[dependencies]
+studio-core.workspace = true
+fancy-regex.workspace = true
+futures.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true

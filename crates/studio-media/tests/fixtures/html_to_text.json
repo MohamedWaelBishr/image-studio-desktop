@@ -1,0 +1,1127 @@
+[
+ {
+  "html": "",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "plain text only",
+  "title": "",
+  "text": "plain text only"
+ },
+ {
+  "html": "<html><head><title>  Hello &amp; welcome  </title></head><body><p>One</p><p>Two</p></body></html>",
+  "title": "Hello & welcome",
+  "text": "One\nTwo"
+ },
+ {
+  "html": "<TITLE>Upper\n\ncase\ttitle</TITLE><BODY><P>Para<BR>line</P></BODY>",
+  "title": "Upper case title",
+  "text": "Para\nline"
+ },
+ {
+  "html": "<title>&nbsp;Spaced&#160;title&#xA0;</title><p>x</p>",
+  "title": " Spaced title ",
+  "text": "x"
+ },
+ {
+  "html": "<script>var a = \"<p>no</p>\";</script><p>yes</p><style>p{color:red}</style>",
+  "title": "",
+  "text": "yes"
+ },
+ {
+  "html": "<SCRIPT type=\"x\">alert(1)</script>after",
+  "title": "",
+  "text": "after"
+ },
+ {
+  "html": "<script>never closed <p>text</p>",
+  "title": "",
+  "text": "never closed text"
+ },
+ {
+  "html": "<header><h1>Site</h1></header><main>Body</main></head>tail",
+  "title": "",
+  "text": "tail"
+ },
+ {
+  "html": "<noscript>enable js</noscript><svg><text>svg text</text></svg><template><p>t</p></template><iframe src=x>frame</iframe>ok",
+  "title": "",
+  "text": "ok"
+ },
+ {
+  "html": "<!-- a comment --><p>visible</p><!-- multi\nline -->",
+  "title": "",
+  "text": "visible"
+ },
+ {
+  "html": "<ul><li>one</li><li class=\"x\">two</li><LI>three</LI></ul>",
+  "title": "",
+  "text": "- one\n\n- two\n\n- three"
+ },
+ {
+  "html": "<link rel=\"stylesheet\" href=\"a.css\"><p>link becomes a list item</p>",
+  "title": "",
+  "text": "- link becomes a list item"
+ },
+ {
+  "html": "<pre>pre text</pre><br/><br /><bring>x</bring>",
+  "title": "",
+  "text": "pre text\n\nx"
+ },
+ {
+  "html": "<h1>Heading</h1><h2>Sub</h2><h6>Six</h6><h7>seven</h7>",
+  "title": "",
+  "text": "Heading\nSub\nSix\nseven"
+ },
+ {
+  "html": "<table><tr><td>a</td><td>b</td></tr><tr><td>c</td></tr></table>",
+  "title": "",
+  "text": "a b\nc"
+ },
+ {
+  "html": "<section>s</section><article>a</article><div>d</div><div>e</div>",
+  "title": "",
+  "text": "s\na\nd\ne"
+ },
+ {
+  "html": "&lt;b&gt; &quot;q&quot; &apos;a&apos; &mdash; &ndash; &hellip; &rsquo;&lsquo;&rdquo;&ldquo;",
+  "title": "",
+  "text": "<b> \"q\" 'a' — – … ’‘”“"
+ },
+ {
+  "html": "&AMP; &Lt; &GT; &NBSP;x &unknown; &copy; &constructor; &toString; &amp",
+  "title": "",
+  "text": "& < > x &unknown; &copy; function Object() { [native code] } &toString; &amp"
+ },
+ {
+  "html": "&#65;&#x42;&#X43;&#0067;&#x1F600;&#0;&#x110000;&#99999999999999999999;&#xffffffffffffffff;",
+  "title": "",
+  "text": "ABCC😀&#0;&#x110000;&#99999999999999999999;&#xffffffffffffffff;"
+ },
+ {
+  "html": "&#xD83D;&#xDE00; pair from two entities",
+  "title": "",
+  "text": "😀 pair from two entities"
+ },
+ {
+  "html": "a  b\t\tc\f\u000bd  e",
+  "title": "",
+  "text": "a b c d  e"
+ },
+ {
+  "html": "line1   \n   line2\n\n\n\n\nline3",
+  "title": "",
+  "text": "line1\nline2\n\nline3"
+ },
+ {
+  "html": "\r\nwindows\r\nlines\r\n",
+  "title": "",
+  "text": "windows\r\nlines"
+ },
+ {
+  "html": "   \n\n  leading and trailing  \n\n  ",
+  "title": "",
+  "text": "leading and trailing"
+ },
+ {
+  "html": "﻿ BOM and nbsp   around 　 ideographic   sep",
+  "title": "",
+  "text": "BOM and nbsp   around 　 ideographic   sep"
+ },
+ {
+  "html": "<p>Café 中文 😀 emoji</p>",
+  "title": "",
+  "text": "Café 中文 😀 emoji"
+ },
+ {
+  "html": "<a href=\"https://example.com\">link</a> and <img src=x alt=\"pic\"> image",
+  "title": "",
+  "text": "link and image"
+ },
+ {
+  "html": "<p>unterminated <b",
+  "title": "",
+  "text": "unterminated <b"
+ },
+ {
+  "html": "<<p>>double<</p>>",
+  "title": "",
+  "text": ">double"
+ },
+ {
+  "html": "a > b and c < d but <not a tag",
+  "title": "",
+  "text": "a > b and c < d but <not a tag"
+ },
+ {
+  "html": "<title></title><p>empty title</p>",
+  "title": "",
+  "text": "empty title"
+ },
+ {
+  "html": "<title>first</title><title>second</title>",
+  "title": "first",
+  "text": ""
+ },
+ {
+  "html": "<head><title>in head</title><meta charset=utf-8></head><body>body</body>",
+  "title": "in head",
+  "text": "body"
+ },
+ {
+  "html": "<div>\n  <p>\n    Nested\n  </p>\n</div>\n<div>   </div>",
+  "title": "",
+  "text": "Nested"
+ },
+ {
+  "html": "<p>&amp;lt; double escaped</p>",
+  "title": "",
+  "text": "&lt; double escaped"
+ },
+ {
+  "html": "<li>no list</li><li>end",
+  "title": "",
+  "text": "- no list\n\n- end"
+ },
+ {
+  "html": "<title>Title with <b>bold</b></title>text",
+  "title": "Title with <b>bold</b>",
+  "text": "text"
+ },
+ {
+  "html": "<style>a</STYLE><Style>b</style>c",
+  "title": "",
+  "text": "c"
+ },
+ {
+  "html": "<scriptx>weird</script>y",
+  "title": "",
+  "text": "y"
+ },
+ {
+  "html": "<p>word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word </p>",
+  "title": "",
+  "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+ },
+ {
+  "html": "<script>document.write(\"</scr\" + \"ipt>\")</script>visible",
+  "title": "",
+  "text": "visible"
+ },
+ {
+  "html": "<script>if (a < b && c > d) { x = \"<p>\" }</script>after",
+  "title": "",
+  "text": "after"
+ },
+ {
+  "html": "<script type=\"text/template\"><li>tpl</li></script><li>real</li>",
+  "title": "",
+  "text": "- real"
+ },
+ {
+  "html": "<script>one</script >two</script>three",
+  "title": "",
+  "text": "three"
+ },
+ {
+  "html": "<script src=\"a.js\"/><p>self-closed script eats this</p></script>tail",
+  "title": "",
+  "text": "tail"
+ },
+ {
+  "html": "<scr<script>ipt>x</script>y",
+  "title": "",
+  "text": "<scr y"
+ },
+ {
+  "html": "<SCRİPT>dotted capital</SCRİPT>z",
+  "title": "",
+  "text": "dotted capital z"
+ },
+ {
+  "html": "<ſcript>long s</script>k",
+  "title": "",
+  "text": "long s k"
+ },
+ {
+  "html": "<style media=\"x\">a>b{}</style ><p>styled</p>",
+  "title": "",
+  "text": "a>b{} styled"
+ },
+ {
+  "html": "<head><style>h{}</style><title>T</title></head><body><head>again</head>body</body>",
+  "title": "T",
+  "text": "body"
+ },
+ {
+  "html": "<template><script>nested</script></template>after template",
+  "title": "",
+  "text": "after template"
+ },
+ {
+  "html": "<iframe srcdoc=\"<p>inner</p>\"></iframe>frame done",
+  "title": "",
+  "text": "frame done"
+ },
+ {
+  "html": "<svg><style>.c{}</style><script>s</script></svg>svg done",
+  "title": "",
+  "text": "svg done"
+ },
+ {
+  "html": "<noscript><img src=x></noscript><NoScript>N</NOSCRIPT>ok",
+  "title": "",
+  "text": "ok"
+ },
+ {
+  "html": "<!-- <script> --><p>comment then script</p><!-- </script> -->",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "<!--> not a comment --><p>a</p>",
+  "title": "",
+  "text": "a"
+ },
+ {
+  "html": "<!---->empty<!-- -- -->",
+  "title": "",
+  "text": "empty"
+ },
+ {
+  "html": "<!-- unterminated comment <p>gone?</p>",
+  "title": "",
+  "text": "gone?"
+ },
+ {
+  "html": "<![CDATA[ <p>cdata</p> & raw ]]>after cdata",
+  "title": "",
+  "text": "cdata\n& raw ]]>after cdata"
+ },
+ {
+  "html": "<?xml version=\"1.0\"?><!DOCTYPE html><html><p>xml prolog</p></html>",
+  "title": "",
+  "text": "xml prolog"
+ },
+ {
+  "html": "&amp;amp; &amp;#65; &#38;#65; &#x26;lt;",
+  "title": "",
+  "text": "&amp; &#65; &#65; &lt;"
+ },
+ {
+  "html": "&#65 no semicolon &#x42 &amp no semicolon &lt",
+  "title": "",
+  "text": "&#65 no semicolon &#x42 &amp no semicolon &lt"
+ },
+ {
+  "html": "&#x00000000000000041; &#000000000000000000066; &#x0; &#00;",
+  "title": "",
+  "text": "A B &#x0; &#00;"
+ },
+ {
+  "html": "&#1114111; &#1114112; &#x10FFFF; &#x10fffe;",
+  "title": "",
+  "text": "􏿿 &#1114112; 􏿿 􏿾"
+ },
+ {
+  "html": "&#9; tab &#10; newline &#13; cr &#12; ff &#11; vt &#160; nbsp &#8232; ls",
+  "title": "",
+  "text": "tab\nnewline \r cr ff vt   nbsp   ls"
+ },
+ {
+  "html": "<p>a&#10;&#10;&#10;&#10;b</p><p>c&#32;&#32;&#32;d</p>",
+  "title": "",
+  "text": "a\n\nb\nc d"
+ },
+ {
+  "html": "<title>&#10;&#9;Title&#8232;with&#12288;spaces&#10;</title>x",
+  "title": " Title with spaces ",
+  "text": "x"
+ },
+ {
+  "html": "&LT;&Gt;&QUOT;&ApOs;&HELLIP;&MDash; &Hellip;",
+  "title": "",
+  "text": "<>\"'…— …"
+ },
+ {
+  "html": "&;&#;&#x;&a1;&1a;&_;&amp-;",
+  "title": "",
+  "text": "&;&#;&#x;&a1;&1a;&_;&amp-;"
+ },
+ {
+  "html": "&constructor; &Constructor; &CONSTRUCTOR; &proto; &__proto__; &valueof; &hasownproperty;",
+  "title": "",
+  "text": "function Object() { [native code] } function Object() { [native code] } function Object() { [native code] } &proto; &__proto__; &valueof; &hasownproperty;"
+ },
+ {
+  "html": "<ul><li>a<ul><li>a1</li><li>a2<ol><li>deep</li></ol></li></ul></li><li>b</li></ul>",
+  "title": "",
+  "text": "- a\n- a1\n\n- a2\n- deep\n\n- b"
+ },
+ {
+  "html": "<ol><li value=3>x<li>y<li>z</ol>",
+  "title": "",
+  "text": "- x\n- y\n- z"
+ },
+ {
+  "html": "<dl><dt>term</dt><dd>def</dd></dl><link><list>L</list><lix>X</lix>",
+  "title": "",
+  "text": "term def\n-\n- L\n\n- X"
+ },
+ {
+  "html": "<table><tr><th>H</th></tr><tr><td><table><tr><td>inner</td></tr></table></td></tr></table>",
+  "title": "",
+  "text": "H\ninner"
+ },
+ {
+  "html": "<p>broken <b>bold <i>italic</b> mixed</i></p>",
+  "title": "",
+  "text": "broken bold italic mixed"
+ },
+ {
+  "html": "<p class=\"a>b\">attr with gt</p>",
+  "title": "",
+  "text": "b\">attr with gt"
+ },
+ {
+  "html": "<p title='x > y'>single quoted gt</p>",
+  "title": "",
+  "text": "y'>single quoted gt"
+ },
+ {
+  "html": "<div\n class=\"multi\nline\"\n>multi-line tag</div\n>",
+  "title": "",
+  "text": "multi-line tag"
+ },
+ {
+  "html": "<br><br/><BR CLEAR=all><br\t/>",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "< p>space after lt</p>",
+  "title": "",
+  "text": "space after lt"
+ },
+ {
+  "html": "<>empty tag<//>",
+  "title": "",
+  "text": "<>empty tag"
+ },
+ {
+  "html": "unclosed <div class=\"x\" and text",
+  "title": "",
+  "text": "unclosed <div class=\"x\" and text"
+ },
+ {
+  "html": "<p>tag at end<",
+  "title": "",
+  "text": "tag at end<"
+ },
+ {
+  "html": "</p></div></li></h3></tr></section></article>",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "<h1>h1</h1 ><h7>not heading</h7><h0>zero</h0>",
+  "title": "",
+  "text": "h1\nnot heading zero"
+ },
+ {
+  "html": "<p>Ünïcödé — “quotes” ‘single’ … 中文字符 日本語 한국어 العربية עברית</p>",
+  "title": "",
+  "text": "Ünïcödé — “quotes” ‘single’ … 中文字符 日本語 한국어 العربية עברית"
+ },
+ {
+  "html": "<p>emoji 👨‍👩‍👧‍👦 flags 🇺🇸 skin 👍🏽 math 𝔘𝔫𝔦</p>",
+  "title": "",
+  "text": "emoji 👨‍👩‍👧‍👦 flags 🇺🇸 skin 👍🏽 math 𝔘𝔫𝔦"
+ },
+ {
+  "html": "<p>combining é ä and ZWJ‍ ZWNJ‌</p>",
+  "title": "",
+  "text": "combining é ä and ZWJ‍ ZWNJ‌"
+ },
+ {
+  "html": "<p>NELnext LS next PS next</p>",
+  "title": "",
+  "text": "NELnext LS next PS next"
+ },
+ {
+  "html": "<p>  lead nbsp</p>　ideo　",
+  "title": "",
+  "text": "lead nbsp\n　ideo"
+ },
+ {
+  "html": "<title> em spacenel﻿bom</title>x",
+  "title": "em spacenel bom",
+  "text": "x"
+ },
+ {
+  "html": "<p>tabs\t\t\tand\f\fform\u000b\u000bfeeds</p>",
+  "title": "",
+  "text": "tabs and form feeds"
+ },
+ {
+  "html": "\r\r\rcarriage\r\nmixed\n\r\nends",
+  "title": "",
+  "text": "carriage\r\nmixed\n\r\nends"
+ },
+ {
+  "html": "<P>Upper</P><DIV>DIV</DIV><Li>Li</lI><bR>",
+  "title": "",
+  "text": "Upper\nDIV\n\n- Li"
+ },
+ {
+  "html": "<pre>\n  keep   indent\n    more\n</pre>",
+  "title": "",
+  "text": "keep indent\nmore"
+ },
+ {
+  "html": "<textarea><p>text area</p></textarea>",
+  "title": "",
+  "text": "text area"
+ },
+ {
+  "html": "<a href=\"&amp;x=1&lt;\">link&nbsp;text</a>",
+  "title": "",
+  "text": "link text"
+ },
+ {
+  "html": "<img alt=\"<p>alt</p>\">after img",
+  "title": "",
+  "text": "alt\n\">after img"
+ },
+ {
+  "html": "<title>a</title><title>b</title><TITLE>c</title>",
+  "title": "a",
+  "text": ""
+ },
+ {
+  "html": "<title>never closed title <p>body</p>",
+  "title": "",
+  "text": "never closed title body"
+ },
+ {
+  "html": "<head><title>x</title>",
+  "title": "x",
+  "text": ""
+ },
+ {
+  "html": "<script>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<p>no close",
+  "title": "",
+  "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa no close"
+ },
+ {
+  "html": "<li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li><li>end",
+  "title": "",
+  "text": "-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n- end"
+ },
+ {
+  "html": "<p>&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;</p>",
+  "title": "",
+  "text": "&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&"
+ },
+ {
+  "html": "> Word<b><iframe></iframe><br></p></b></article>",
+  "title": "",
+  "text": "> Word"
+ },
+ {
+  "html": "</h3><head><meta></head>Word ",
+  "title": "",
+  "text": "Word"
+ },
+ {
+  "html": "<b> \n<span><</div><b>text&#x263A;</li><noscript>n</noscript>",
+  "title": "",
+  "text": "text☺"
+ },
+ {
+  "html": "</div> <tr>&#x263A;<article>\n\n\n&<article><script>x()</script></div><!-- c --><svg><path/></svg>🎉<div class=\"a\">&nbsp;<BR/><b><tr><style>.a{}</style><&nbsp;&   <noscript>n</noscript>\r\n<h3>﻿</b>",
+  "title": "",
+  "text": "☺\n\n&\n🎉"
+ },
+ {
+  "html": " </h3><br>\t<h3>&amp;﻿&bogus;🎉<br>\r\n&bogus;\t<</b><script>x()</script></section>&bogus;</section>\r\n>﻿</li>text<article> é\f",
+  "title": "",
+  "text": "&﻿&bogus;🎉\n\r\n&bogus;\n&bogus;\n\r\n>﻿\ntext é"
+ },
+ {
+  "html": "<li>text<BR/><article>&<BR/>  \u000b</h3><script>x()</script>  <title>T &amp; t</title>\u000b  日本é</div><div class=\"a\"><style>.a{}</style>日本</section>&amp;",
+  "title": "T & t",
+  "text": "- text\n&\n\n日本é\n日本\n&"
+ },
+ {
+  "html": "<span>é<span><h3> </span>>🎉\u000b<title>T &amp; t</title>&#x263A;<!-- c --><tr>",
+  "title": "T & t",
+  "text": "é   >🎉 ☺"
+ },
+ {
+  "html": " </div> Word  </p><article><iframe></iframe><style>.a{}</style><iframe></iframe>&<iframe></iframe><p></tr>éWord<iframe></iframe></h3>\n<noscript>n</noscript><div class=\"a\"></section>Word</article></div></p></li><iframe></iframe>&#x263A;<<section><iframe></iframe>",
+  "title": "",
+  "text": "Word\n&\néWord\n\nWord\n\n☺"
+ },
+ {
+  "html": "<iframe></iframe>\f</section> 🎉<section><style>.a{}</style>Word</b>🎉﻿<span>&amp;",
+  "title": "",
+  "text": "🎉 Word 🎉﻿ &"
+ },
+ {
+  "html": ">\f<BR/><tr><article></li><svg><path/></svg></div>﻿<b> <style>.a{}</style> <<section>é&amp;<svg><path/></svg><noscript>n</noscript><!-- c -->🎉\n\n\n <li>",
+  "title": "",
+  "text": ">\n\n﻿ é& 🎉\n\n \n-"
+ },
+ {
+  "html": "﻿</h3><tr><p><<p>  <b>&#x263A;<p><text<b></span><div class=\"a\"><BR/></div>",
+  "title": "",
+  "text": "☺"
+ },
+ {
+  "html": " ><b><b></li><h3></p>\u000b﻿ ",
+  "title": "",
+  "text": ">"
+ },
+ {
+  "html": "text</div>\u000b</b>&nbsp;<section><b> <svg><path/></svg><h3>🎉<br>\n\n\n</tr>&bogus;</article></span><span><!-- c -->\t<li><<noscript>n</noscript> \n<iframe></iframe><b><span>",
+  "title": "",
+  "text": "text\n  🎉\n\n&bogus;\n\n-"
+ },
+ {
+  "html": "<p>\r\n</li><b></tr></article>\r\n<span></li><script>x()</script>&#x263A; <style>.a{}</style>text<b>Word\n\n\n<section></li><article></tr></b>日本<head><meta></head>\n&bogus;\u000b<<!-- c -->",
+  "title": "",
+  "text": "☺ text Word\n\n日本\n&bogus; <"
+ },
+ {
+  "html": "</h3><span></tr> </p></b>\r\n<p><section><span><style>.a{}</style>text",
+  "title": "",
+  "text": "text"
+ },
+ {
+  "html": "\n<BR/><h3> \n\n\n> \u000b <li></article></p><\u000b",
+  "title": "",
+  "text": ">   \n-\n\n<"
+ },
+ {
+  "html": "Word</p>日本<script>x()</script>日本&&amp;</h3></span></article></span> ",
+  "title": "",
+  "text": "Word\n日本 日本&&"
+ },
+ {
+  "html": " \r\n>🎉<style>.a{}</style>\t&#169;</span>Word</section>\f&nbsp;&amp;<!-- c -->日本<!-- c --><head><meta></head>&#169;</article><article><article> </section>\r\n<span><script>x()</script><head><meta></head></p><iframe></iframe></h3>",
+  "title": "",
+  "text": ">🎉 © Word\n& 日本 ©"
+ },
+ {
+  "html": "</li></li>Word\r\n\u000b<li><article><BR/></article>﻿</p></li></b>\f<tr><li>><iframe></iframe><svg><path/></svg>&amp;\n\n\n<div class=\"a\">\t\n\u000b</h3>",
+  "title": "",
+  "text": "Word\r\n\n-\n\n﻿\n\n- > &"
+ },
+ {
+  "html": "日本\n</div>",
+  "title": "",
+  "text": "日本"
+ },
+ {
+  "html": "<b><!-- c -->\t日本\u000b<iframe></iframe>\r\n<noscript>n</noscript></tr><b>&amp;🎉<article>\u000b\u000b<tr><style>.a{}</style><li><BR/>Wordtext",
+  "title": "",
+  "text": "日本 \r\n\n&🎉\n-\nWordtext"
+ },
+ {
+  "html": "< &nbsp;",
+  "title": "",
+  "text": "<"
+ },
+ {
+  "html": "&\r\n&amp;\t\f\t&amp;<style>.a{}</style></tr>\n<title>T &amp; t</title>﻿\n<noscript>n</noscript>\n<br>< \n\r\n <tr>",
+  "title": "T & t",
+  "text": "&\r\n& &"
+ },
+ {
+  "html": "\r\n<tr>﻿<!-- c -->",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "<style>.a{}</style><!-- c --> <BR/>\n\n\n&#169;\n<tr></div>&#x263A;<span><b>&amp;</li> </div>Word\r\n  <noscript>n</noscript><p><é\ftext",
+  "title": "",
+  "text": "©\n\n☺ &\n \nWord\r\n<é text"
+ },
+ {
+  "html": "<title>T &amp; t</title><article>&nbsp;<!-- c -->\n\n\n</article>\u000b<b>&amp;<svg><path/></svg>&</section><svg><path/></svg>&bogus; </p>﻿<article>",
+  "title": "T & t",
+  "text": "& &\n&bogus;"
+ },
+ {
+  "html": "<h3><tr>Word  \t<p>é<head><meta></head><li></article>text<svg><path/></svg>>\n&#x263A;<svg><path/></svg><span><h3>text<section> <span></span>Word&#169; <title>T &amp; t</title><noscript>n</noscript><!-- c -->",
+  "title": "T & t",
+  "text": "Word é\n-\ntext >\n☺ text   Word©"
+ },
+ {
+  "html": "<b>&amp; <tr><p>& <b><b><section><br> \t<iframe></iframe>\t<script>x()</script> </p>&#169;<section></span><h3>&#169;<noscript>n</noscript> <svg><path/></svg>",
+  "title": "",
+  "text": "& & \n \n© ©"
+ },
+ {
+  "html": "<iframe></iframe><BR/>&nbsp;\t&<div class=\"a\"><tr><!-- c -->&amp;&bogus;<li></tr></article>﻿é<iframe></iframe>><p>\t ",
+  "title": "",
+  "text": "& &&bogus;\n-\n\n﻿é >"
+ },
+ {
+  "html": "日本&bogus;\n\n\n<p></section>\r\n  \n\n\n</div><article></span>Word<section>日本<article>\n<section>日本</h3><svg><path/></svg> \n  <title>T &amp; t</title>>日本&#169;</b></p>",
+  "title": "T & t",
+  "text": "日本&bogus;\n\n\r\n\nWord 日本\n日本\n\n>日本©"
+ },
+ {
+  "html": "<section>\n<BR/><script>x()</script></tr><tr><iframe></iframe><h3></tr>\n\n\n<iframe></iframe><section><b><svg><path/></svg></b>",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "&日本&amp;&nbsp;日本é</li>",
+  "title": "",
+  "text": "&日本& 日本é"
+ },
+ {
+  "html": "<head><meta></head><li></p></span>\r\n><head><meta></head> 日本<iframe></iframe></tr><style>.a{}</style></article><div class=\"a\"><iframe></iframe></div>\n\n\n&#169;<li><noscript>n</noscript>&#x263A;🎉<b>&amp;<noscript>n</noscript><li> </div>",
+  "title": "",
+  "text": "-\n\r\n>  日本\n\n©\n- ☺🎉 &\n-"
+ },
+ {
+  "html": "  &<svg><path/></svg> ﻿</p>&<div class=\"a\">&#169;<!-- c --><style>.a{}</style>&nbsp;🎉<head><meta></head>&bogus;text<head><meta></head> </h3><title>T &amp; t</title><tr>&</p><b>text<head><meta></head><iframe></iframe></b></p>",
+  "title": "T & t",
+  "text": "&  ﻿\n& © 🎉 &bogus;text\n&\ntext"
+ },
+ {
+  "html": "<noscript>n</noscript>&amp;   \n\n\n🎉<b></article><iframe></iframe>🎉日本<style>.a{}</style><svg><path/></svg>\t<div class=\"a\">\t日本 ",
+  "title": "",
+  "text": "&\n\n🎉\n🎉日本 日本"
+ },
+ {
+  "html": "&amp;﻿﻿<h3></div>",
+  "title": "",
+  "text": "&"
+ },
+ {
+  "html": "&#x263A;<p><style>.a{}</style>text</section><br>﻿<title>T &amp; t</title><p>&nbsp;<div class=\"a\">﻿<section>日本><br>&amp;Word</p>﻿</section>",
+  "title": "T & t",
+  "text": "☺ text\n\n﻿ ﻿ 日本>\n&Word"
+ },
+ {
+  "html": "<div class=\"a\">&bogus;\t\t<br> Word&<div class=\"a\"><svg><path/></svg>\u000b\r\n&nbsp;\r\n\fWord<svg><path/></svg></tr><div class=\"a\"><svg><path/></svg></li><article>éé",
+  "title": "",
+  "text": "&bogus;\n Word& \r\n\r\nWord\n\néé"
+ },
+ {
+  "html": "🎉<p><!-- c --><!-- c -->é<script>x()</script>\t&</tr>\n\n\n",
+  "title": "",
+  "text": "🎉 é &"
+ },
+ {
+  "html": "</p><section></tr>><article><div class=\"a\"> &bogus;  <div class=\"a\">日本<b><style>.a{}</style><li><span>&#x263A;",
+  "title": "",
+  "text": ">  &bogus;   日本\n- ☺"
+ },
+ {
+  "html": "<br>\n\n\n>\f\r\n<section>\fé<li>&nbsp;﻿ \t<div class=\"a\">Word&nbsp;text<!-- c -->&nbsp;<!-- c -->&日本&#169;<h3>\n<head><meta></head>",
+  "title": "",
+  "text": "> \r\né\n- ﻿  Word text &日本©"
+ },
+ {
+  "html": "<tr>\ttext   \n\n\n\r\n</li><span>text<article> &amp; <br><span>\f🎉</p><\r\n<h3><br></article><b></section></div> <svg><path/></svg><svg><path/></svg>Word<BR/>",
+  "title": "",
+  "text": "text \n\n\r\n\ntext  &\n🎉\n\n  Word"
+ },
+ {
+  "html": "   \f<iframe></iframe></b>\r\n<script>x()</script> >text</li><h3></article><br><<!-- c --><h3>﻿ <!-- c -->&#x263A;<head><meta></head></tr><article>&#x263A;</h3><noscript>n</noscript>",
+  "title": "",
+  "text": ">text\n\n﻿  ☺\n☺"
+ },
+ {
+  "html": "</li><noscript>n</noscript><tr><li><BR/>text&bogus;",
+  "title": "",
+  "text": "-\ntext&bogus;"
+ },
+ {
+  "html": "<article><!-- c --><div class=\"a\"><div class=\"a\">﻿</p><div class=\"a\"></b><b><article><div class=\"a\"> &nbsp;<style>.a{}</style></section>é<h3></tr>\n\n\n<title>T &amp; t</title><li>",
+  "title": "T & t",
+  "text": "é\n\n-"
+ },
+ {
+  "html": "&bogus;<svg><path/></svg></span><svg><path/></svg></span><noscript>n</noscript><style>.a{}</style>&\r\n",
+  "title": "",
+  "text": "&bogus; &"
+ },
+ {
+  "html": "></p>\f<tr>text<article><p>\t</section></p><iframe></iframe>&nbsp; <BR/><article>﻿<title>T &amp; t</title><tr>><",
+  "title": "T & t",
+  "text": ">\ntext\n\n \n﻿ ><"
+ },
+ {
+  "html": "\t<script>x()</script></tr><head><meta></head>&amp;&nbsp;\n<article><br>><li><title>T &amp; t</title>&#x263A;text<style>.a{}</style>\n&bogus;Word<b></tr></p>🎉</li>&amp;&<p><li> <title>T &amp; t</title>></b></article>",
+  "title": "T & t",
+  "text": "&\n\n>\n- ☺text\n&bogus;Word\n\n🎉\n&&\n-   >"
+ },
+ {
+  "html": "<BR/>Wordtext&bogus;",
+  "title": "",
+  "text": "Wordtext&bogus;"
+ },
+ {
+  "html": "\n\n\nWord\tWord\n</b>",
+  "title": "",
+  "text": "Word Word"
+ },
+ {
+  "html": "<li>  &amp; <b>",
+  "title": "",
+  "text": "- &"
+ },
+ {
+  "html": "&bogus;﻿</p></p><svg><path/></svg><title>T &amp; t</title></span>",
+  "title": "T & t",
+  "text": "&bogus;"
+ },
+ {
+  "html": "</tr>\u000b<title>T &amp; t</title><script>x()</script>&日本  <section><p>&#169;&nbsp;<h3>\r\n></div><b>\n<BR/>&>🎉<div class=\"a\"><span><span>",
+  "title": "T & t",
+  "text": "&日本 © \r\n>\n\n&>🎉"
+ },
+ {
+  "html": " </article>\u000btext&&bogus;&<b><br></span><BR/>Word<svg><path/></svg>",
+  "title": "",
+  "text": "text&&bogus;&\n\nWord"
+ },
+ {
+  "html": "text﻿<noscript>n</noscript><h3>&#169;<span><tr><br>&bogus;</li><p>  <section>é</li></article>",
+  "title": "",
+  "text": "text﻿ ©\n&bogus;\né"
+ },
+ {
+  "html": "<span><script>x()</script><br><div class=\"a\"><svg><path/></svg>&nbsp;</section>\r\n</b> <head><meta></head><li>text<head><meta></head><title>T &amp; t</title>",
+  "title": "T & t",
+  "text": "- text"
+ },
+ {
+  "html": "é\r\n </span>é</b><noscript>n</noscript>",
+  "title": "",
+  "text": "é\r\n  é"
+ },
+ {
+  "html": "</tr>&bogus;&bogus;&#x263A; <script>x()</script>étext<tr></li>  <svg><path/></svg>\n\n\n",
+  "title": "",
+  "text": "&bogus;&bogus;☺  étext"
+ },
+ {
+  "html": ">\f\u000b&#x263A;&#x263A; ﻿﻿<iframe></iframe></div><section><div class=\"a\"><br><section></div><!-- c -->  ",
+  "title": "",
+  "text": "> ☺☺"
+ },
+ {
+  "html": "&amp;é&&#x263A;Word<title>T &amp; t</title>  <svg><path/></svg>&nbsp;&nbsp;<!-- c --></h3> \n\n\nWord<tr><span></article><title>T &amp; t</title>><noscript>n</noscript>\r\n<b>",
+  "title": "T & t",
+  "text": "&é&☺Word\n\nWord\n>"
+ },
+ {
+  "html": "<noscript>n</noscript><日本</li></h3><head><meta></head> </article>\u000b日本<title>T &amp; t</title>  <script>x()</script>Word﻿\t</article>  🎉&#x263A;<script>x()</script></li>日本 </tr><h3>﻿</article>",
+  "title": "T & t",
+  "text": ""
+ },
+ {
+  "html": "<head><meta></head>﻿&bogus;&amp;</tr>\t<div class=\"a\"></li><br>﻿<p><head><meta></head><li>&bogus;\r\n<﻿ \u000b",
+  "title": "",
+  "text": "&bogus;&\n\n﻿\n- &bogus;\r\n<"
+ },
+ {
+  "html": "</section>\n\n\n<section>  </tr>\n\n\n</span><h3></p>&bogus;&nbsp;&#x263A;&nbsp;   <BR/></b><script>x()</script>>éWord</b>>&bogus;\n\n\n</section>",
+  "title": "",
+  "text": "&bogus; ☺  \n>éWord >&bogus;"
+ },
+ {
+  "html": "text</p>\r\n ﻿</li> </p><iframe></iframe><svg><path/></svg><li>  <article>🎉><BR/>&bogus;<svg><path/></svg><br><head><meta></head><h3><span><BR/></tr></p></tr></tr><article><iframe></iframe>日本</h3>&bogus;",
+  "title": "",
+  "text": "text\n\r\n ﻿\n \n\n- 🎉>\n&bogus;\n\n日本\n&bogus;"
+ },
+ {
+  "html": "\f \n\n\n﻿</section>&nbsp;",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "﻿<iframe></iframe>   <svg><path/></svg><style>.a{}</style>\t\n&\u000b\u000b<article>﻿</h3><h3>",
+  "title": "",
+  "text": "&"
+ },
+ {
+  "html": "&nbsp; <svg><path/></svg><head><meta></head>\n\t日本<noscript>n</noscript> ",
+  "title": "",
+  "text": "日本"
+ },
+ {
+  "html": "<iframe></iframe><style>.a{}</style><p>></span>\r\nWord<article> Word<article><head><meta></head><script>x()</script></tr><head><meta></head><iframe></iframe> </span>",
+  "title": "",
+  "text": "> \r\nWord  Word"
+ },
+ {
+  "html": "\n🎉<title>T &amp; t</title>\u000b<br><section><article></b>&nbsp;&<\f</div>\n\n\n<tr> \u000b</h3></article>\r\n&#x263A;<br>🎉<title>T &amp; t</title>&#x263A;&amp;&&#x263A;<br><br><b>&#169;",
+  "title": "T & t",
+  "text": "🎉\n&  \n\n\r\n☺\n🎉 ☺&&☺\n\n©"
+ },
+ {
+  "html": "</p></li>\r\n<b></span></article><BR/>\n<h3>&<section><BR/>\n\n\n</article><iframe></iframe> </li><br>&nbsp;<span>&#169;<!-- c -->",
+  "title": "",
+  "text": "&\n\n©"
+ },
+ {
+  "html": "  \u000b<noscript>n</noscript>text",
+  "title": "",
+  "text": "text"
+ },
+ {
+  "html": "<section><span>&amp;\t&<head><meta></head> <svg><path/></svg><section>\n&nbsp; ></b>&#x263A;</div></h3>&amp;<iframe></iframe><<article><b>&#169;<p><p><noscript>n</noscript>",
+  "title": "",
+  "text": "& &  \n> ☺\n\n& ©"
+ },
+ {
+  "html": "<span><b></h3><span>&bogus;<noscript>n</noscript>\f<b><section><tr><section><script>x()</script>\t<div class=\"a\"></b><tr><head><meta></head></section>text</p><!-- c --><noscript>n</noscript></tr>",
+  "title": "",
+  "text": "&bogus;\ntext"
+ },
+ {
+  "html": "&amp;</p>Word<article><noscript>n</noscript>&#x263A;</section><iframe></iframe></li><BR/>\n",
+  "title": "",
+  "text": "&\nWord ☺"
+ },
+ {
+  "html": "  &nbsp;><svg><path/></svg>&bogus;<style>.a{}</style>",
+  "title": "",
+  "text": "> &bogus;"
+ },
+ {
+  "html": "</span> ﻿<BR/><BR/>\t\u000b 日本<script>x()</script>",
+  "title": "",
+  "text": "日本"
+ },
+ {
+  "html": "\r\n\t&nbsp;<head><meta></head><li>> \r\n<script>x()</script></p><&amp;日本日本&#169;&#169;<h3>é<",
+  "title": "",
+  "text": "- > \r\n\né<"
+ },
+ {
+  "html": "&amp;<li><section><BR/>  </span><!-- c --><tr><li>\n<div class=\"a\"></p>&#169;<h3> 🎉<article><b>&bogus;<",
+  "title": "",
+  "text": "&\n-\n\n-\n\n©  🎉 &bogus;<"
+ },
+ {
+  "html": "<section>&amp;<h3>&nbsp;<<svg><path/></svg></h3><style>.a{}</style> \r\n&amp;\n🎉<head><meta></head><b>",
+  "title": "",
+  "text": "&"
+ },
+ {
+  "html": "\f<head><meta></head>\n</div><tr><noscript>n</noscript></div>&#169;<title>T &amp; t</title><noscript>n</noscript>&#169;<p>\t<head><meta></head><title>T &amp; t</title>text",
+  "title": "T & t",
+  "text": "© © text"
+ },
+ {
+  "html": "text<h3></span></li>>\u000b<span>",
+  "title": "",
+  "text": "text\n>"
+ },
+ {
+  "html": " <!-- c --><style>.a{}</style>Word<script>x()</script><br><title>T &amp; t</title>  </div><<article></li>\n\n\n\r\n&nbsp;🎉&amp;<article><div class=\"a\">&nbsp; é",
+  "title": "T & t",
+  "text": "Word\n \n\n\r\n🎉&  é"
+ },
+ {
+  "html": "<BR/></p></li>﻿\n\n\n<div class=\"a\"><p><section><span>&bogus;<tr><script>x()</script><b><iframe></iframe>Word<b></p>\n\n\n<!-- c -->",
+  "title": "",
+  "text": "&bogus; Word"
+ },
+ {
+  "html": "Word<!-- c -->  &#x263A;<</li><&amp;&nbsp;\n\n\n\n<li>text<iframe></iframe>&Word&#x263A;</section><b><!-- c --><iframe></iframe>&#x263A;<tr></li><tr>\u000b&amp;<iframe></iframe><script>x()</script>\r\n</b>",
+  "title": "",
+  "text": "Word  ☺ ☺\n&"
+ },
+ {
+  "html": "\n\n\n\ntext<span> </b><span>\u000b</h3><span><BR/>é<title>T &amp; t</title><noscript>n</noscript><tr>&nbsp;&bogus;&#x263A;<!-- c -->  \u000b\n</article>\n<style>.a{}</style>&<b>&bogus;&#x263A;<article><h3>",
+  "title": "T & t",
+  "text": "text  \n\né &bogus;☺\n\n& &bogus;☺"
+ },
+ {
+  "html": "</tr>text</p>\r\n<BR/>text日本</li><section>\t<!-- c --><head><meta></head>&amp;&nbsp;<h3> <div class=\"a\">",
+  "title": "",
+  "text": "text\n\r\n\ntext日本\n&"
+ },
+ {
+  "html": "<script>x()</script>&#x263A;</tr><title>T &amp; t</title>﻿</li> Word<script>x()</script>",
+  "title": "T & t",
+  "text": "☺\n﻿\nWord"
+ },
+ {
+  "html": "<li>Word<p><p><title>T &amp; t</title></article><title>T &amp; t</title></h3>\r\né<tr>&amp;</p>",
+  "title": "T & t",
+  "text": "- Word\n\n\r\né &"
+ },
+ {
+  "html": "<div class=\"a\"></span>&nbsp; &bogus;<article> <style>.a{}</style></li>\t日本<p>",
+  "title": "",
+  "text": "&bogus;  \n日本"
+ },
+ {
+  "html": "<tr>&nbsp;Word日本<tr><\r\n🎉<head><meta></head>\f</span><BR/><svg><path/></svg>&#x263A;\u000b&amp;</h3><BR/><div class=\"a\"></section> <script>x()</script>&amp; ",
+  "title": "",
+  "text": "Word日本\n☺ &\n\n&"
+ },
+ {
+  "html": "<svg><path/></svg></li>日本</h3>\u000bWord\u000b&#169;<svg><path/></svg><div class=\"a\"><b><h3>﻿<title>T &amp; t</title><p>\f <li><",
+  "title": "T & t",
+  "text": "日本\nWord © ﻿  \n- <"
+ },
+ {
+  "html": "﻿text<section>\u000b</h3> ",
+  "title": "",
+  "text": "text"
+ },
+ {
+  "html": "text🎉</span>",
+  "title": "",
+  "text": "text🎉"
+ },
+ {
+  "html": "<span><!-- c --></div><BR/>&#x263A;&#169;&#x263A;</li><h3>﻿<noscript>n</noscript>é</h3><h3>&&nbsp;<tr>日本🎉<head><meta></head>text<p></div></h3>\u000b<br> &bogus;<b>",
+  "title": "",
+  "text": "☺©☺\n﻿ é\n& 日本🎉 text\n\n&bogus;"
+ },
+ {
+  "html": " 🎉&bogus;<style>.a{}</style> \n日本\n</span>\r\n<span><h3> \r\n&bogus;<div class=\"a\">\t",
+  "title": "",
+  "text": "🎉&bogus;  \n日本\n\r\n\r\n&bogus;"
+ },
+ {
+  "html": " <li><head><meta></head><tr>\n</div></article>",
+  "title": "",
+  "text": "-"
+ },
+ {
+  "html": "</li><b>🎉<h3><iframe></iframe><br><script>x()</script><head><meta></head></b></section>  <﻿</span><style>.a{}</style></div>\f\u000b\n\n\n<b><BR/></article><<b><noscript>n</noscript></tr><section><article>",
+  "title": "",
+  "text": "🎉"
+ },
+ {
+  "html": "&nbsp;<br><h3>",
+  "title": "",
+  "text": ""
+ },
+ {
+  "html": "<b>\u000b &bogus;<BR/>",
+  "title": "",
+  "text": "&bogus;"
+ },
+ {
+  "html": "<style>.a{}</style>日本</section><br>\t&bogus; <br>text<BR/><li><tr></span>\t><article>&amp;<span><b>Word﻿<article>Word<style>.a{}</style>></div><li><tr>&nbsp;<b>",
+  "title": "",
+  "text": "日本\n\n&bogus; \ntext\n\n- > & Word﻿ Word >\n\n-"
+ },
+ {
+  "html": "<!-- c -->é<iframe></iframe><div class=\"a\"><iframe></iframe>&#169;<br></div><br>é<style>.a{}</style> <section><svg><path/></svg>🎉\t<li><noscript>n</noscript><BR/><head><meta></head><b>text&bogus;  Word<<</article>",
+  "title": "",
+  "text": "é ©\n\né 🎉\n-\ntext&bogus; Word<<"
+ },
+ {
+  "html": "🎉日本text日本text<tr><&<style>.a{}</style>  <noscript>n</noscript></section>&#x263A;&#169;&bogus;",
+  "title": "",
+  "text": "🎉日本text日本text <&\n☺©&bogus;"
+ },
+ {
+  "html": "&amp;</h3>><section><svg><path/></svg>",
+  "title": "",
+  "text": "&\n>"
+ },
+ {
+  "html": "Word</tr>\f&#x263A;  <noscript>n</noscript>",
+  "title": "",
+  "text": "Word\n☺"
+ },
+ {
+  "html": "<script>x()</script>﻿﻿&&#169;\t<b> ",
+  "title": "",
+  "text": "&©"
+ },
+ {
+  "html": "\r\n\f</li></b><title>T &amp; t</title>\u000b\u000b<BR/>\u000b</tr><br><noscript>n</noscript></b>&bogus;<h3>🎉<iframe></iframe><style>.a{}</style><!-- c -->\n",
+  "title": "T & t",
+  "text": "&bogus; 🎉"
+ },
+ {
+  "html": "</li> <section><style>.a{}</style>\f<iframe></iframe>🎉&#x263A;<head><meta></head></section>",
+  "title": "",
+  "text": "🎉☺"
+ },
+ {
+  "html": "<BR/><div class=\"a\"></div><svg><path/></svg><li></b>\t<noscript>n</noscript></p>&<!-- c -->&🎉  🎉</p>\r\n</li><svg><path/></svg><svg><path/></svg>é&amp;<tr>\n\n\n</div> ",
+  "title": "",
+  "text": "-\n& &🎉 🎉\n\r\n\né&"
+ },
+ {
+  "html": "</p><article></p>text\t\u000b <svg><path/></svg><li>&amp;<head><meta></head><iframe></iframe>&nbsp;<svg><path/></svg><!-- c -->text <noscript>n</noscript></li>text<div class=\"a\"><head><meta></head>日本<head><meta></head><tr><title>T &amp; t</title><p><iframe></iframe><<!-- c -->",
+  "title": "T & t",
+  "text": "text  \n- & text\ntext 日本 <"
+ },
+ {
+  "html": "🎉<BR/></article> </tr></li>é\t<b><li>&nbsp;<span><!-- c --><noscript>n</noscript><noscript>n</noscript>&amp;<span></li> <span>\t",
+  "title": "",
+  "text": "🎉\n\n \n\né\n- &"
+ },
+ {
+  "html": " 日本</tr>\n\n\n<noscript>n</noscript><br>>&amp;&﻿<!-- c -->Word<BR/></article>&&#x263A; 🎉</tr> <BR/><﻿<svg><path/></svg>",
+  "title": "",
+  "text": "日本\n\n>&&﻿ Word\n\n&☺ 🎉\n \n<"
+ },
+ {
+  "html": "&#169; &amp;&bogus;<BR/><noscript>n</noscript>>\n<title>T &amp; t</title>&nbsp;<<head><meta></head>Word<style>.a{}</style>日本</section><\u000b<tr>",
+  "title": "T & t",
+  "text": "© &&bogus;\n>"
+ },
+ {
+  "html": "é</p><tr><head><meta></head></article>é</li></h3>",
+  "title": "",
+  "text": "é\n\né"
+ },
+ {
+  "html": "日本&<!-- c -->Word\n<article> </span>&nbsp;<tr><<script>x()</script>\r\n<title>T &amp; t</title><\n</span><iframe></iframe> </p>  <svg><path/></svg><style>.a{}</style></p><noscript>n</noscript>日本&bogus;<svg><path/></svg><style>.a{}</style>&amp;</span>",
+  "title": "T & t",
+  "text": "日本& Word\n   \n\n日本&bogus; &"
+ },
+ {
+  "html": "&nbsp;&amp;</span><section>text</li>\f&<head><meta></head>",
+  "title": "",
+  "text": "& text\n&"
+ },
+ {
+  "html": "</div>&#x263A;&#x263A; 🎉</div><title>T &amp; t</title><section><!-- c -->  <!-- c --></p>",
+  "title": "T & t",
+  "text": "☺☺ 🎉"
+ },
+ {
+  "html": "<li> </div>&amp;  🎉日本&<BR/>&#169;</article></li></article>日本&bogus;<b>éé<h3><script>x()</script>&<svg><path/></svg><iframe></iframe><section><p><svg><path/></svg><head><meta></head>  \t🎉<section>",
+  "title": "",
+  "text": "-  \n& 🎉日本&\n©\n\n日本&bogus; éé & 🎉"
+ },
+ {
+  "html": "\n<b><script>x()</script>\t<script>x()</script> \t</b>&bogus;</p>  \fé<p>\n</h3><style>.a{}</style><b>",
+  "title": "",
+  "text": "&bogus;\né"
+ },
+ {
+  "html": "\f<head><meta></head>﻿  日本",
+  "title": "",
+  "text": "日本"
+ },
+ {
+  "html": "\r\ntext\n\n\n<tr><p>🎉\fé",
+  "title": "",
+  "text": "text\n\n🎉 é"
+ }
+]

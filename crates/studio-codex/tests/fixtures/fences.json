@@ -1,0 +1,2485 @@
+{
+ "regex": "/^```[a-z]*\\n?|```$/gim",
+ "cases": [
+  {
+   "input": "```json\n{\"a\":1}\n```",
+   "output": "{\"a\":1}"
+  },
+  {
+   "input": "```JSON{\"a\":1}```",
+   "output": "{\"a\":1}"
+  },
+  {
+   "input": "```json\r\n{\"a\":1}\r\n```\r\n",
+   "output": "{\"a\":1}"
+  },
+  {
+   "input": "x```y",
+   "output": "x```y"
+  },
+  {
+   "input": "a\n```\nb```\nc",
+   "output": "a\nb\nc"
+  },
+  {
+   "input": "``````",
+   "output": ""
+  },
+  {
+   "input": "````",
+   "output": "`"
+  },
+  {
+   "input": "`````json\n1\n`````",
+   "output": "``json\n1\n``"
+  },
+  {
+   "input": "```json5\n{}\n```",
+   "output": "5\n{}"
+  },
+  {
+   "input": "```Json-ish\n{}\n```",
+   "output": "-ish\n{}"
+  },
+  {
+   "input": " ```js {}``` ",
+   "output": "{}"
+  },
+  {
+   "input": "```\n\n```",
+   "output": ""
+  },
+  {
+   "input": "  ```json\n{\"a\":1}\n```  ",
+   "output": "```json\n{\"a\":1}"
+  },
+  {
+   "input": "﻿```json\n{\"a\":1}\n```﻿",
+   "output": "```json\n{\"a\":1}"
+  },
+  {
+   "input": "text before\n```json\n{\"a\":1}\n```\ntext after",
+   "output": "text before\n{\"a\":1}\ntext after"
+  },
+  {
+   "input": "```ſ\n{}\n```",
+   "output": "ſ\n{}"
+  },
+  {
+   "input": "```K\n{}\n```",
+   "output": "{}"
+  },
+  {
+   "input": "```é\n{}\n```",
+   "output": "é\n{}"
+  },
+  {
+   "input": "```\r```\r```",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "1é\r \r1j`sn😀\r\n",
+   "output": "1é\r \r1j`sn😀"
+  },
+  {
+   "input": "o`﻿\t\t{n\t",
+   "output": "o`﻿\t\t{n"
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": " `J\n`o1 o1`  \n\r\t o\t{éj\t",
+   "output": "`J\n`o1 o1`  \n\r\t o\t{éj"
+  },
+  {
+   "input": "`}`jéo",
+   "output": "`}`jéo"
+  },
+  {
+   "input": "\n   \n\n`",
+   "output": "`"
+  },
+  {
+   "input": "`﻿😀o s",
+   "output": "`﻿😀o s"
+  },
+  {
+   "input": "``jJ1😀{xJ\n",
+   "output": "``jJ1😀{xJ"
+  },
+  {
+   "input": "` {\tj\r1 \n",
+   "output": "` {\tj\r1"
+  },
+  {
+   "input": "{o`J1n😀\t\n`é",
+   "output": "{o`J1n😀\t\n`é"
+  },
+  {
+   "input": "\n``\t\n} \n﻿J`}`﻿",
+   "output": "``\t\n} \n﻿J`}`"
+  },
+  {
+   "input": "\r1``1{é`",
+   "output": "1``1{é`"
+  },
+  {
+   "input": "é\n\n1}1os`J😀\no\rn\r﻿o`  \n",
+   "output": "é\n\n1}1os`J😀\no\rn\r﻿o`"
+  },
+  {
+   "input": " éj`o",
+   "output": "éj`o"
+  },
+  {
+   "input": "{o o",
+   "output": "{o o"
+  },
+  {
+   "input": "s",
+   "output": "s"
+  },
+  {
+   "input": "` `﻿`\rs ",
+   "output": "` `﻿`\rs"
+  },
+  {
+   "input": "x {\r\r\n{",
+   "output": "x {\r\r\n{"
+  },
+  {
+   "input": "\n éx``﻿",
+   "output": "éx``"
+  },
+  {
+   "input": " ﻿\t\t﻿`xx`}\n\n\t",
+   "output": "`xx`}"
+  },
+  {
+   "input": "\n`\t njj`s\r`j\r`j`",
+   "output": "`\t njj`s\r`j\r`j`"
+  },
+  {
+   "input": "\t J",
+   "output": "J"
+  },
+  {
+   "input": "\rx\n\t\n{```",
+   "output": "x\n\t\n{"
+  },
+  {
+   "input": "1j \rx`n{",
+   "output": "1j \rx`n{"
+  },
+  {
+   "input": "j\n\t{﻿`\r`😀1 n \r😀``",
+   "output": "j\n\t{﻿`\r`😀1 n \r😀``"
+  },
+  {
+   "input": "nJs\njo {o}}`",
+   "output": "nJs\njo {o}}`"
+  },
+  {
+   "input": " \t`\t﻿ \nx`﻿\n😀o\n{",
+   "output": "`\t﻿ \nx`﻿\n😀o\n{"
+  },
+  {
+   "input": "\t\n`\n😀`j\n`éo\n1\n ss\n \n \r",
+   "output": "`\n😀`j\n`éo\n1\n ss"
+  },
+  {
+   "input": "😀jéj😀`\txo`n1éJJn{n`xo",
+   "output": "😀jéj😀`\txo`n1éJJn{n`xo"
+  },
+  {
+   "input": " ﻿snno\tso😀ox﻿\nx\né",
+   "output": "snno\tso😀ox﻿\nx\né"
+  },
+  {
+   "input": "\n`  `",
+   "output": "`  `"
+  },
+  {
+   "input": "`j\t﻿`😀J\n\nJJ{`é ` Js",
+   "output": "`j\t﻿`😀J\n\nJJ{`é ` Js"
+  },
+  {
+   "input": "J\n \t\né😀}﻿j`nJx` }",
+   "output": "J\n \t\né😀}﻿j`nJx` }"
+  },
+  {
+   "input": "\t ﻿`Jé n﻿}}{`\n\rx\n ﻿`",
+   "output": "`Jé n﻿}}{`\n\rx\n ﻿`"
+  },
+  {
+   "input": " ﻿n`é😀\t\n`",
+   "output": "n`é😀\t\n`"
+  },
+  {
+   "input": "néé😀\nJoJ",
+   "output": "néé😀\nJoJ"
+  },
+  {
+   "input": "\n ",
+   "output": ""
+  },
+  {
+   "input": "x`﻿ J😀\t {1jj😀n{néé\r\n{1\t",
+   "output": "x`﻿ J😀\t {1jj😀n{néé\r\n{1"
+  },
+  {
+   "input": "s}`}{jsJ",
+   "output": "s}`}{jsJ"
+  },
+  {
+   "input": "o`s\t`sé",
+   "output": "o`s\t`sé"
+  },
+  {
+   "input": "\t{  oé\t  \n",
+   "output": "{  oé"
+  },
+  {
+   "input": "﻿ \t\tnsnjééj1",
+   "output": "nsnjééj1"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "s\n\t \r`j`﻿ x",
+   "output": "s\n\t \r`j`﻿ x"
+  },
+  {
+   "input": "﻿ J﻿`\t  \t1}\n\r\n é  ﻿\ts\n",
+   "output": "J﻿`\t  \t1}\n\r\n é  ﻿\ts"
+  },
+  {
+   "input": "😀 😀`JéJ\n",
+   "output": "😀 😀`JéJ"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "\t{😀\n",
+   "output": "{😀"
+  },
+  {
+   "input": "{o} j",
+   "output": "{o} j"
+  },
+  {
+   "input": "sj\t\n\n﻿1﻿`j",
+   "output": "sj\t\n\n﻿1﻿`j"
+  },
+  {
+   "input": "   1   J\n\r{xn }n",
+   "output": "1   J\n\r{xn }n"
+  },
+  {
+   "input": "}`}`j",
+   "output": "}`}`j"
+  },
+  {
+   "input": "﻿}é`  nx J1﻿x1\r\n ",
+   "output": "}é`  nx J1﻿x1"
+  },
+  {
+   "input": "sj😀j\r} \n`x`1",
+   "output": "sj😀j\r} \n`x`1"
+  },
+  {
+   "input": "﻿}o1`\n o\ts\t﻿",
+   "output": "}o1`\n o\ts"
+  },
+  {
+   "input": "o\r😀``\n",
+   "output": "o\r😀``"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "\n",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "n`}😀 }\t }o }`",
+   "output": "n`}😀 }\t }o }`"
+  },
+  {
+   "input": "s``\n{o\tJ ﻿é😀j\rn{`\r}﻿ o\n",
+   "output": "s``\n{o\tJ ﻿é😀j\rn{`\r}﻿ o"
+  },
+  {
+   "input": "é}`xsé😀Jé}",
+   "output": "é}`xsé😀Jé}"
+  },
+  {
+   "input": "jJ😀sJ` }\n\rj ﻿j``{1  ",
+   "output": "jJ😀sJ` }\n\rj ﻿j``{1"
+  },
+  {
+   "input": "é`s`1x\n",
+   "output": "é`s`1x"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`nx J﻿1 J`",
+   "output": "`nx J﻿1 J`"
+  },
+  {
+   "input": "sxJ``}😀```﻿  x\r\tj \t",
+   "output": "sxJ``}😀```﻿  x\r\tj"
+  },
+  {
+   "input": "\t`\r",
+   "output": "`"
+  },
+  {
+   "input": "én  x😀é\n} x\n\n n`\tnj",
+   "output": "én  x😀é\n} x\n\n n`\tnj"
+  },
+  {
+   "input": "1\t\r1s",
+   "output": "1\t\r1s"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": " `é`s\n{`x😀",
+   "output": "`é`s\n{`x😀"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`Jé  é}`}  😀\né😀` ",
+   "output": "`Jé  é}`}  😀\né😀`"
+  },
+  {
+   "input": "é😀xn` \n",
+   "output": "é😀xn`"
+  },
+  {
+   "input": "`{j}﻿é ﻿ \nj﻿é\t é\t\n😀 ` ",
+   "output": "`{j}﻿é ﻿ \nj﻿é\t é\t\n😀 `"
+  },
+  {
+   "input": "`J﻿\n\r{oné\ns ",
+   "output": "`J﻿\n\r{oné\ns"
+  },
+  {
+   "input": "`nso",
+   "output": "`nso"
+  },
+  {
+   "input": "j`n ﻿````",
+   "output": "j`n ﻿`"
+  },
+  {
+   "input": "o{so😀}x``sj`",
+   "output": "o{so😀}x``sj`"
+  },
+  {
+   "input": "jé`\n`nonJ`\n",
+   "output": "jé`\n`nonJ`"
+  },
+  {
+   "input": "sn﻿ j{`\n`\t😀n ` ",
+   "output": "sn﻿ j{`\n`\t😀n `"
+  },
+  {
+   "input": "`1`} s` éénjsss` }s\r",
+   "output": "`1`} s` éénjsss` }s"
+  },
+  {
+   "input": "😀j😀 ﻿nJ\t",
+   "output": "😀j😀 ﻿nJ"
+  },
+  {
+   "input": "\t nJ",
+   "output": "nJ"
+  },
+  {
+   "input": "1`😀 `` ``{`n  {\no",
+   "output": "1`😀 `` ``{`n  {\no"
+  },
+  {
+   "input": "n{}1os1😀\nn  j`",
+   "output": "n{}1os1😀\nn  j`"
+  },
+  {
+   "input": "sn `ésx\n😀 \r﻿```\n`",
+   "output": "sn `ésx\n😀 \r﻿\n`"
+  },
+  {
+   "input": "`😀` \n\n\r\r",
+   "output": "`😀`"
+  },
+  {
+   "input": "n}`1`xsj `\té}😀}",
+   "output": "n}`1`xsj `\té}😀}"
+  },
+  {
+   "input": " 😀\n\toJ{` j",
+   "output": "😀\n\toJ{` j"
+  },
+  {
+   "input": "\n1J ` }onx {{  ",
+   "output": "1J ` }onx {{"
+  },
+  {
+   "input": "é",
+   "output": "é"
+  },
+  {
+   "input": "{o﻿j\n\tj}\n\n`sJ\r",
+   "output": "{o﻿j\n\tj}\n\n`sJ"
+  },
+  {
+   "input": "  ",
+   "output": ""
+  },
+  {
+   "input": " }\r{`n﻿J   `",
+   "output": "}\r{`n﻿J   `"
+  },
+  {
+   "input": "\n`s `}\ns\r",
+   "output": "`s `}\ns"
+  },
+  {
+   "input": "o1",
+   "output": "o1"
+  },
+  {
+   "input": "`﻿{\rn nn1 Jéo",
+   "output": "`﻿{\rn nn1 Jéo"
+  },
+  {
+   "input": "\n`JJ",
+   "output": "`JJ"
+  },
+  {
+   "input": " \n` \t😀jx ",
+   "output": "` \t😀jx"
+  },
+  {
+   "input": "\n﻿\ns`}x`j J`\nno😀oj}\r{né",
+   "output": "s`}x`j J`\nno😀oj}\r{né"
+  },
+  {
+   "input": "😀\tj `o\t﻿\n`{s\nsé\n﻿😀\n",
+   "output": "😀\tj `o\t﻿\n`{s\nsé\n﻿😀"
+  },
+  {
+   "input": "` Js\né``{}1x\r{ j`  \t",
+   "output": "` Js\né``{}1x\r{ j`"
+  },
+  {
+   "input": "\nn``n}",
+   "output": "n``n}"
+  },
+  {
+   "input": "jn{😀﻿}  ",
+   "output": "jn{😀﻿}"
+  },
+  {
+   "input": " j\n ",
+   "output": "j"
+  },
+  {
+   "input": "éoo`",
+   "output": "éoo`"
+  },
+  {
+   "input": "`éJo`x``\n\r\t \ns``",
+   "output": "`éJo`x``\n\r\t \ns``"
+  },
+  {
+   "input": "é\nxJ{` `\n",
+   "output": "é\nxJ{` `"
+  },
+  {
+   "input": "o😀😀\t\t s` o\n\nJ﻿}",
+   "output": "o😀😀\t\t s` o\n\nJ﻿}"
+  },
+  {
+   "input": "\tn`\rnJ``s\téJoJ`{{\ns",
+   "output": "n`\rnJ``s\téJoJ`{{\ns"
+  },
+  {
+   "input": "\n\rs\nn jon\n",
+   "output": "s\nn jon"
+  },
+  {
+   "input": "`j``",
+   "output": "`j``"
+  },
+  {
+   "input": "\r} \t`js😀 j\n{J\rJj`{\n",
+   "output": "} \t`js😀 j\n{J\rJj`{"
+  },
+  {
+   "input": "sJJé﻿J﻿😀 o",
+   "output": "sJJé﻿J﻿😀 o"
+  },
+  {
+   "input": " \n﻿\n \t \nj`😀s1﻿x`}",
+   "output": "j`😀s1﻿x`}"
+  },
+  {
+   "input": "`",
+   "output": "`"
+  },
+  {
+   "input": "xn`  é1 \n`",
+   "output": "xn`  é1 \n`"
+  },
+  {
+   "input": "}}1`oJJ\n` ﻿",
+   "output": "}}1`oJJ\n`"
+  },
+  {
+   "input": "\tJ n{J\rs}\né}",
+   "output": "J n{J\rs}\né}"
+  },
+  {
+   "input": "nJ\r o \n`﻿``😀\ts  ",
+   "output": "nJ\r o \n`﻿``😀\ts"
+  },
+  {
+   "input": "o😀`` sjx`\r \rJ﻿ `n  J",
+   "output": "o😀`` sjx`\r \rJ﻿ `n  J"
+  },
+  {
+   "input": "1\r {j",
+   "output": "1\r {j"
+  },
+  {
+   "input": "nx \t`n}\t\t\n\tn{s\to\t\n 😀J\t",
+   "output": "nx \t`n}\t\t\n\tn{s\to\t\n 😀J"
+  },
+  {
+   "input": "j\roo `}x`xJn\n\ro",
+   "output": "j\roo `}x`xJn\n\ro"
+  },
+  {
+   "input": "Js séJ \n😀`x😀}` `😀n",
+   "output": "Js séJ \n😀`x😀}` `😀n"
+  },
+  {
+   "input": "  \tj`\nJn ``\rn J1é",
+   "output": "j`\nJn ``\rn J1é"
+  },
+  {
+   "input": "1 1{\nJ\r\r`",
+   "output": "1 1{\nJ\r\r`"
+  },
+  {
+   "input": "n\t}{xjs😀ns\r` oJ{﻿\r{",
+   "output": "n\t}{xjs😀ns\r` oJ{﻿\r{"
+  },
+  {
+   "input": "x n1\to﻿\ro`n`é\nj n\n\n",
+   "output": "x n1\to﻿\ro`n`é\nj n"
+  },
+  {
+   "input": "\t\t`J\n1`j`\t}`x`",
+   "output": "`J\n1`j`\t}`x`"
+  },
+  {
+   "input": "` ` éx",
+   "output": "` ` éx"
+  },
+  {
+   "input": "J{\r﻿\rsjésJ}\ns\tJ",
+   "output": "J{\r﻿\rsjésJ}\ns\tJ"
+  },
+  {
+   "input": "`Jj \t\ron é\r﻿\rxé \nn{",
+   "output": "`Jj \t\ron é\r﻿\rxé \nn{"
+  },
+  {
+   "input": "﻿{`{\n",
+   "output": "{`{"
+  },
+  {
+   "input": " \rn﻿ ",
+   "output": "n"
+  },
+  {
+   "input": "jo 1j`o`{s `﻿s` \n1",
+   "output": "jo 1j`o`{s `﻿s` \n1"
+  },
+  {
+   "input": "😀`{J  x }xo\tns😀",
+   "output": "😀`{J  x }xo\tns😀"
+  },
+  {
+   "input": "nxx{J`\njoox`",
+   "output": "nxx{J`\njoox`"
+  },
+  {
+   "input": "éo\t😀",
+   "output": "éo\t😀"
+  },
+  {
+   "input": "x\t \nJé﻿ jsoj\nJjéo",
+   "output": "x\t \nJé﻿ jsoj\nJjéo"
+  },
+  {
+   "input": "{}` \no{J  j1\njo1j}",
+   "output": "{}` \no{J  j1\njo1j}"
+  },
+  {
+   "input": "` o{😀``\r}és😀j\tJ",
+   "output": "` o{😀``\r}és😀j\tJ"
+  },
+  {
+   "input": "é `n\t\r{jj{😀 J```J`1é j",
+   "output": "é `n\t\r{jj{😀 J```J`1é j"
+  },
+  {
+   "input": "oJ}  `é o``😀\t",
+   "output": "oJ}  `é o``😀"
+  },
+  {
+   "input": "﻿\r",
+   "output": ""
+  },
+  {
+   "input": "é}éo ﻿{j",
+   "output": "é}éo ﻿{j"
+  },
+  {
+   "input": "\n }on{  o`",
+   "output": "}on{  o`"
+  },
+  {
+   "input": "o`x \r o\n\r{`}{`}o\r﻿` \n",
+   "output": "o`x \r o\n\r{`}{`}o\r﻿`"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`` `1J`é\rs\né`",
+   "output": "`` `1J`é\rs\né`"
+  },
+  {
+   "input": "\t`}\n`éj`\rJ}` \n{jo",
+   "output": "`}\n`éj`\rJ}` \n{jo"
+  },
+  {
+   "input": "﻿`\rJ\ts",
+   "output": "`\rJ\ts"
+  },
+  {
+   "input": "`﻿\t😀 n{s\r1né",
+   "output": "`﻿\t😀 n{s\r1né"
+  },
+  {
+   "input": "` `\tn \t`\tJ",
+   "output": "` `\tn \t`\tJ"
+  },
+  {
+   "input": "é}1`x}}x}",
+   "output": "é}1`x}}x}"
+  },
+  {
+   "input": "x  \t😀`1oj`n1\rjn😀x`}j1",
+   "output": "x  \t😀`1oj`n1\rjn😀x`}j1"
+  },
+  {
+   "input": "J }`é\n",
+   "output": "J }`é"
+  },
+  {
+   "input": "nJ`﻿\nx﻿xx\n\r",
+   "output": "nJ`﻿\nx﻿xx"
+  },
+  {
+   "input": "x\njxé1\n ` \r﻿😀\r\rs`sé",
+   "output": "x\njxé1\n ` \r﻿😀\r\rs`sé"
+  },
+  {
+   "input": "😀 njé",
+   "output": "😀 njé"
+  },
+  {
+   "input": "😀ééé`\r on`{\n\r}}﻿﻿",
+   "output": "😀ééé`\r on`{\n\r}}"
+  },
+  {
+   "input": " `s\n😀\r\r\nj\n 😀é `",
+   "output": "`s\n😀\r\r\nj\n 😀é `"
+  },
+  {
+   "input": "😀﻿ \t nso nsén\t\n`\n\n`﻿",
+   "output": "😀﻿ \t nso nsén\t\n`\n\n`"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`é😀1``J",
+   "output": "`é😀1``J"
+  },
+  {
+   "input": "``{\no{`   }﻿xs1 \n`1jon",
+   "output": "``{\no{`   }﻿xs1 \n`1jon"
+  },
+  {
+   "input": "s``\r\r\r ` s",
+   "output": "s``\r\r\r ` s"
+  },
+  {
+   "input": "{ J`és",
+   "output": "{ J`és"
+  },
+  {
+   "input": "😀`1`﻿\n 😀j",
+   "output": "😀`1`﻿\n 😀j"
+  },
+  {
+   "input": "x",
+   "output": "x"
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "o\n  ﻿}\n",
+   "output": "o\n  ﻿}"
+  },
+  {
+   "input": "\té\t\r ",
+   "output": "é"
+  },
+  {
+   "input": "``",
+   "output": "``"
+  },
+  {
+   "input": "j{ s\té   ",
+   "output": "j{ s\té"
+  },
+  {
+   "input": "n \r}﻿é \nJn`o `oJ\t",
+   "output": "n \r}﻿é \nJn`o `oJ"
+  },
+  {
+   "input": "\nox{jnn﻿\to\n\n😀n ﻿o{`\n}\n",
+   "output": "ox{jnn﻿\to\n\n😀n ﻿o{`\n}"
+  },
+  {
+   "input": "{\nJn`o}",
+   "output": "{\nJn`o}"
+  },
+  {
+   "input": "`jJx{ s`",
+   "output": "`jJx{ s`"
+  },
+  {
+   "input": "ésé{\r j1\n﻿﻿é 😀` j😀😀  ",
+   "output": "ésé{\r j1\n﻿﻿é 😀` j😀😀"
+  },
+  {
+   "input": "`J\n{``\r\t  ",
+   "output": "`J\n{``"
+  },
+  {
+   "input": "\té`s\t x\tso😀\rx`",
+   "output": "é`s\t x\tso😀\rx`"
+  },
+  {
+   "input": "é﻿﻿`xJ1\n ﻿}",
+   "output": "é﻿﻿`xJ1\n ﻿}"
+  },
+  {
+   "input": "{`j nos} \n`",
+   "output": "{`j nos} \n`"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "1﻿",
+   "output": "1"
+  },
+  {
+   "input": "é}J`s\n} `s`és\n\n",
+   "output": "é}J`s\n} `s`és"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "x\n{x\n`x ` \n1\n﻿n\t😀`1`",
+   "output": "x\n{x\n`x ` \n1\n﻿n\t😀`1`"
+  },
+  {
+   "input": "xé\nJo\r \n",
+   "output": "xé\nJo"
+  },
+  {
+   "input": " én\n",
+   "output": "én"
+  },
+  {
+   "input": "1 \ns}﻿x`{xn`",
+   "output": "1 \ns}﻿x`{xn`"
+  },
+  {
+   "input": "nn\n",
+   "output": "nn"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "` {1 `n 1s\t{1o é`\n\r\tés",
+   "output": "` {1 `n 1s\t{1o é`\n\r\tés"
+  },
+  {
+   "input": "😀}`é\t}",
+   "output": "😀}`é\t}"
+  },
+  {
+   "input": "{\n}{ ",
+   "output": "{\n}{"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`J\r1é\t1` \t`né\r{`",
+   "output": "`J\r1é\t1` \t`né\r{`"
+  },
+  {
+   "input": "o{ xj",
+   "output": "o{ xj"
+  },
+  {
+   "input": "😀n}j\r`x😀j \r\n\t nsé﻿j\ré",
+   "output": "😀n}j\r`x😀j \r\n\t nsé﻿j\ré"
+  },
+  {
+   "input": "s1x o{}1😀 \rx1",
+   "output": "s1x o{}1😀 \rx1"
+  },
+  {
+   "input": "😀`\r}j\né",
+   "output": "😀`\r}j\né"
+  },
+  {
+   "input": "s{`s\nn`no`` J`\n\n\n`sn{",
+   "output": "s{`s\nn`no`` J`\n\n\n`sn{"
+  },
+  {
+   "input": "\n",
+   "output": ""
+  },
+  {
+   "input": "s\t1  `😀 \tn😀\rx\n n",
+   "output": "s\t1  `😀 \tn😀\rx\n n"
+  },
+  {
+   "input": "s{  n ` 😀 n{}`",
+   "output": "s{  n ` 😀 n{}`"
+  },
+  {
+   "input": "Jss\n😀 \n`",
+   "output": "Jss\n😀 \n`"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`\t{{s\té{} 1\nx ",
+   "output": "`\t{{s\té{} 1\nx"
+  },
+  {
+   "input": "é",
+   "output": "é"
+  },
+  {
+   "input": "😀 J{😀xJJ\r`{ ",
+   "output": "😀 J{😀xJJ\r`{"
+  },
+  {
+   "input": "n`o```1``oo j`x",
+   "output": "n`o```1``oo j`x"
+  },
+  {
+   "input": "``} x\t1{j",
+   "output": "``} x\t1{j"
+  },
+  {
+   "input": "j\t",
+   "output": "j"
+  },
+  {
+   "input": "\t\n é\n\n` JJ😀",
+   "output": "é\n\n` JJ😀"
+  },
+  {
+   "input": "j\nx\r\n  \n{\rJ `\n`}😀{\r}J\n",
+   "output": "j\nx\r\n  \n{\rJ `\n`}😀{\r}J"
+  },
+  {
+   "input": "o`\r}",
+   "output": "o`\r}"
+  },
+  {
+   "input": "﻿}s",
+   "output": "}s"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "{n}\ns`n\n\n",
+   "output": "{n}\ns`n"
+  },
+  {
+   "input": "xx\n",
+   "output": "xx"
+  },
+  {
+   "input": "{és``nJ\n😀{j \rj{\r\nn  ",
+   "output": "{és``nJ\n😀{j \rj{\r\nn"
+  },
+  {
+   "input": "J\néj j1s\t```\n`j\tox`\r\r ",
+   "output": "J\néj j1s\t\n`j\tox`"
+  },
+  {
+   "input": "`} J`J﻿ \n\n\r`o\r`s``J`n{o",
+   "output": "`} J`J﻿ \n\n\r`o\r`s``J`n{o"
+  },
+  {
+   "input": "Jé}",
+   "output": "Jé}"
+  },
+  {
+   "input": "s\no`1﻿  \n\ns\né ",
+   "output": "s\no`1﻿  \n\ns\né"
+  },
+  {
+   "input": "\nx﻿`ssnéx \r `s }``\t",
+   "output": "x﻿`ssnéx \r `s }``"
+  },
+  {
+   "input": "n",
+   "output": "n"
+  },
+  {
+   "input": "é` é \t",
+   "output": "é` é"
+  },
+  {
+   "input": "no11﻿😀`😀`` 1 ``o\nJ j﻿}",
+   "output": "no11﻿😀`😀`` 1 ``o\nJ j﻿}"
+  },
+  {
+   "input": "\t😀1   \rjs1 😀1\r`x",
+   "output": "😀1   \rjs1 😀1\r`x"
+  },
+  {
+   "input": "``xj{\t\n xJ`}ééx{",
+   "output": "``xj{\t\n xJ`}ééx{"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "{ n1\n{}}`Jéj",
+   "output": "{ n1\n{}}`Jéj"
+  },
+  {
+   "input": "xnoj1é`j\n`o{\rj`﻿``}😀﻿ `",
+   "output": "xnoj1é`j\n`o{\rj`﻿``}😀﻿ `"
+  },
+  {
+   "input": " `é\n`én `\t\n",
+   "output": "`é\n`én `"
+  },
+  {
+   "input": "😀j ",
+   "output": "😀j"
+  },
+  {
+   "input": "`J1 é`n\t`n\nss j\r`s",
+   "output": "`J1 é`n\t`n\nss j\r`s"
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "`\n\r }\n}` }x}ooj\n﻿",
+   "output": "`\n\r }\n}` }x}ooj"
+  },
+  {
+   "input": "\t\r😀\r`s",
+   "output": "😀\r`s"
+  },
+  {
+   "input": "n1s o ",
+   "output": "n1s o"
+  },
+  {
+   "input": "} o\t `﻿j\n",
+   "output": "} o\t `﻿j"
+  },
+  {
+   "input": "éons}\rj😀`J﻿`\n`}\n﻿x \r",
+   "output": "éons}\rj😀`J﻿`\n`}\n﻿x"
+  },
+  {
+   "input": "x`j\r`",
+   "output": "x`j\r`"
+  },
+  {
+   "input": "\rJ \n\n sJJ\r1x}",
+   "output": "J \n\n sJJ\r1x}"
+  },
+  {
+   "input": " `jsso`1\n}o\rx{s \tjn ﻿﻿",
+   "output": "`jsso`1\n}o\rx{s \tjn"
+  },
+  {
+   "input": " \tjé{` x\n`﻿﻿`\r😀}` \r1\r\r",
+   "output": "jé{` x\n`﻿﻿`\r😀}` \r1"
+  },
+  {
+   "input": "1 on\n\nj﻿  é﻿",
+   "output": "1 on\n\nj﻿  é"
+  },
+  {
+   "input": " xn\nx sxJx",
+   "output": "xn\nx sxJx"
+  },
+  {
+   "input": "J﻿}`\noé\rj`{x{\t }J nJ}",
+   "output": "J﻿}`\noé\rj`{x{\t }J nJ}"
+  },
+  {
+   "input": "😀``n j{﻿}J﻿\t😀`é s`\r",
+   "output": "😀``n j{﻿}J﻿\t😀`é s`"
+  },
+  {
+   "input": "1",
+   "output": "1"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "{ x\nx",
+   "output": "{ x\nx"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": " `o` ﻿jx😀",
+   "output": "`o` ﻿jx😀"
+  },
+  {
+   "input": "sx\n}`s😀 ss}\t﻿`1 \r\n`é",
+   "output": "sx\n}`s😀 ss}\t﻿`1 \r\n`é"
+  },
+  {
+   "input": "`o`o {jo ` ox`xx\r﻿n `",
+   "output": "`o`o {jo ` ox`xx\r﻿n `"
+  },
+  {
+   "input": "\t ﻿",
+   "output": ""
+  },
+  {
+   "input": "\r`J  `ox\té\nJ\nn `o o1",
+   "output": "`J  `ox\té\nJ\nn `o o1"
+  },
+  {
+   "input": "}\n",
+   "output": "}"
+  },
+  {
+   "input": "1J` n} séx{J\ts\n`nj﻿o` ",
+   "output": "1J` n} séx{J\ts\n`nj﻿o`"
+  },
+  {
+   "input": "\to\n\t`😀 J {\tsJJ﻿`j 😀`\ns",
+   "output": "o\n\t`😀 J {\tsJJ﻿`j 😀`\ns"
+  },
+  {
+   "input": "Jo\n\nox \n `\tos\n}\r} é `j{",
+   "output": "Jo\n\nox \n `\tos\n}\r} é `j{"
+  },
+  {
+   "input": "Jj o\rJ1 J\rn`o}é ﻿`}😀",
+   "output": "Jj o\rJ1 J\rn`o}é ﻿`}😀"
+  },
+  {
+   "input": "`xns`😀nJéjjé`\t😀é😀\nsx😀\n",
+   "output": "`xns`😀nJéjjé`\t😀é😀\nsx😀"
+  },
+  {
+   "input": "{`\n}j\t\né",
+   "output": "{`\n}j\t\né"
+  },
+  {
+   "input": " xo11n\non\nsjs  ` `nsnx",
+   "output": "xo11n\non\nsjs  ` `nsnx"
+  },
+  {
+   "input": "\njjjJnoj`",
+   "output": "jjjJnoj`"
+  },
+  {
+   "input": "n\nx o😀`s\r` x`é",
+   "output": "n\nx o😀`s\r` x`é"
+  },
+  {
+   "input": " 1\n\n}} s\t`\r``o﻿1\r😀",
+   "output": "1\n\n}} s\t`\r``o﻿1\r😀"
+  },
+  {
+   "input": "\n  ",
+   "output": ""
+  },
+  {
+   "input": "1x\n`j}é\n\n\ts{jJ ",
+   "output": "1x\n`j}é\n\n\ts{jJ"
+  },
+  {
+   "input": "s\n\nJx{﻿\n\n`Jé\n\t{{\n\r1}J",
+   "output": "s\n\nJx{﻿\n\n`Jé\n\t{{\n\r1}J"
+  },
+  {
+   "input": "\n} én}﻿{` \n `}",
+   "output": "} én}﻿{` \n `}"
+  },
+  {
+   "input": "1é1\r``1\tn",
+   "output": "1é1\r``1\tn"
+  },
+  {
+   "input": "o\n o}o\nj1\tn  ``n J1😀é",
+   "output": "o\n o}o\nj1\tn  ``n J1😀é"
+  },
+  {
+   "input": "o﻿{\n`",
+   "output": "o﻿{\n`"
+  },
+  {
+   "input": "\té \rJ1 j😀\t`😀",
+   "output": "é \rJ1 j😀\t`😀"
+  },
+  {
+   "input": "s\no1`\r\t\rs \r \n\n 1 `1xo",
+   "output": "s\no1`\r\t\rs \r \n\n 1 `1xo"
+  },
+  {
+   "input": "Js﻿ }x`\nsn o J `x﻿{éJ1",
+   "output": "Js﻿ }x`\nsn o J `x﻿{éJ1"
+  },
+  {
+   "input": "{ { {`1`os`\néjJ ",
+   "output": "{ { {`1`os`\néjJ"
+  },
+  {
+   "input": "😀😀﻿{",
+   "output": "😀😀﻿{"
+  },
+  {
+   "input": "é\t }1x1 \néx\nx",
+   "output": "é\t }1x1 \néx\nx"
+  },
+  {
+   "input": "`J{`ss1﻿{`﻿x}😀 `11nn",
+   "output": "`J{`ss1﻿{`﻿x}😀 `11nn"
+  },
+  {
+   "input": "\n 😀\né{\n }   😀\n\n\r😀{\r",
+   "output": "😀\né{\n }   😀\n\n\r😀{"
+  },
+  {
+   "input": "{`éjé\ts😀\n \r s﻿11 1\r` \r1",
+   "output": "{`éjé\ts😀\n \r s﻿11 1\r` \r1"
+  },
+  {
+   "input": "é Jéé``\n\n}`1s\r😀 ",
+   "output": "é Jéé``\n\n}`1s\r😀"
+  },
+  {
+   "input": "éx }{ x\n{",
+   "output": "éx }{ x\n{"
+  },
+  {
+   "input": "﻿x{\t﻿",
+   "output": "x{"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`é}{",
+   "output": "`é}{"
+  },
+  {
+   "input": "😀n😀` { \nJj\t",
+   "output": "😀n😀` { \nJj"
+  },
+  {
+   "input": "``x\n}`n😀 ﻿{\t {\r}1",
+   "output": "``x\n}`n😀 ﻿{\t {\r}1"
+  },
+  {
+   "input": "j o﻿`  \t{`J\r😀n﻿\r 😀 😀",
+   "output": "j o﻿`  \t{`J\r😀n﻿\r 😀 😀"
+  },
+  {
+   "input": "n\r{ ",
+   "output": "n\r{"
+  },
+  {
+   "input": "  `\n`J`J",
+   "output": "`\n`J`J"
+  },
+  {
+   "input": "J 1`1﻿én﻿\n",
+   "output": "J 1`1﻿én"
+  },
+  {
+   "input": "1{\nj{\ns\t\n}J﻿é",
+   "output": "1{\nj{\ns\t\n}J﻿é"
+  },
+  {
+   "input": "o`}`x`njxnn jx1\n\nJoéJ😀",
+   "output": "o`}`x`njxnn jx1\n\nJoéJ😀"
+  },
+  {
+   "input": "J\n `😀\né﻿\n  x\n`😀\n😀\n\n\t",
+   "output": "J\n `😀\né﻿\n  x\n`😀\n😀"
+  },
+  {
+   "input": "x {😀\tn",
+   "output": "x {😀\tn"
+  },
+  {
+   "input": "oJ﻿`o`x\r",
+   "output": "oJ﻿`o`x"
+  },
+  {
+   "input": "}\rn",
+   "output": "}\rn"
+  },
+  {
+   "input": "}` `😀`\to\n`\nn",
+   "output": "}` `😀`\to\n`\nn"
+  },
+  {
+   "input": "o  ﻿",
+   "output": "o"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "J} ﻿} s\n ```jJ\n `",
+   "output": "J} ﻿} s\n  `"
+  },
+  {
+   "input": "é\n😀﻿{sé\n\tjs`\n\t}`é😀s``j",
+   "output": "é\n😀﻿{sé\n\tjs`\n\t}`é😀s``j"
+  },
+  {
+   "input": "`﻿﻿j`\n1s\nJn é😀s}😀",
+   "output": "`﻿﻿j`\n1s\nJn é😀s}😀"
+  },
+  {
+   "input": "x\rnn",
+   "output": "x\rnn"
+  },
+  {
+   "input": "oéj}`é1\n`n1`😀`",
+   "output": "oéj}`é1\n`n1`😀`"
+  },
+  {
+   "input": " s😀}\tJj{{﻿\n \tsjxé``s\r\n ",
+   "output": "s😀}\tJj{{﻿\n \tsjxé``s"
+  },
+  {
+   "input": "\n",
+   "output": ""
+  },
+  {
+   "input": "` n`j﻿`",
+   "output": "` n`j﻿`"
+  },
+  {
+   "input": "1sJJ\n\n j1 J`\nj﻿\to`",
+   "output": "1sJJ\n\n j1 J`\nj﻿\to`"
+  },
+  {
+   "input": "nx`\n}",
+   "output": "nx`\n}"
+  },
+  {
+   "input": "o\rn\r{`jo ` \té😀é\ns\t {\t﻿",
+   "output": "o\rn\r{`jo ` \té😀é\ns\t {"
+  },
+  {
+   "input": "\nJ﻿\nj﻿😀\r`J😀 jx\t\n﻿n\n}nn{",
+   "output": "J﻿\nj﻿😀\r`J😀 jx\t\n﻿n\n}nn{"
+  },
+  {
+   "input": "{é1`énj",
+   "output": "{é1`énj"
+  },
+  {
+   "input": "o` é\t\no{﻿﻿`é \r\n",
+   "output": "o` é\t\no{﻿﻿`é"
+  },
+  {
+   "input": "sn`\n\n ",
+   "output": "sn`"
+  },
+  {
+   "input": "\nJs``x\n}  `{{﻿﻿",
+   "output": "Js``x\n}  `{{"
+  },
+  {
+   "input": "`{11\n",
+   "output": "`{11"
+  },
+  {
+   "input": "o",
+   "output": "o"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "J{﻿1{﻿﻿",
+   "output": "J{﻿1{"
+  },
+  {
+   "input": "j\rj \n `1`\t`` \nJ{J{\téJs",
+   "output": "j\rj \n `1`\t`` \nJ{J{\téJs"
+  },
+  {
+   "input": "`",
+   "output": "`"
+  },
+  {
+   "input": "é😀}nx😀`1é 😀é﻿noj😀éxn1x",
+   "output": "é😀}nx😀`1é 😀é﻿noj😀éxn1x"
+  },
+  {
+   "input": "\r\t``J` ` so1  n`",
+   "output": "``J` ` so1  n`"
+  },
+  {
+   "input": "1éJox\nJ{é`j\n ",
+   "output": "1éJox\nJ{é`j"
+  },
+  {
+   "input": "\n1\n\n\t`\t1\n﻿ ",
+   "output": "1\n\n\t`\t1"
+  },
+  {
+   "input": "  `{é{ ",
+   "output": "`{é{"
+  },
+  {
+   "input": "x\r\r` {éJ",
+   "output": "x\r\r` {éJ"
+  },
+  {
+   "input": "\n 1",
+   "output": "1"
+  },
+  {
+   "input": "j😀`J`{o\n﻿\n`o`éj \tJooj\r\r",
+   "output": "j😀`J`{o\n﻿\n`o`éj \tJooj"
+  },
+  {
+   "input": "\n﻿`\tn`x`{😀\t\n\n}",
+   "output": "`\tn`x`{😀\t\n\n}"
+  },
+  {
+   "input": "﻿﻿n 😀`n\tjsJ`😀  n`s11nx`",
+   "output": "n 😀`n\tjsJ`😀  n`s11nx`"
+  },
+  {
+   "input": "😀\rx1`n1 {n soJ`o}﻿J{`😀}",
+   "output": "😀\rx1`n1 {n soJ`o}﻿J{`😀}"
+  },
+  {
+   "input": "`1\nn\n``\r x\n énoJ😀",
+   "output": "`1\nn\n``\r x\n énoJ😀"
+  },
+  {
+   "input": "`xs\tsj }x1é\r`1x 1 😀é",
+   "output": "`xs\tsj }x1é\r`1x 1 😀é"
+  },
+  {
+   "input": " }\né`   \tn\n{😀",
+   "output": "}\né`   \tn\n{😀"
+  },
+  {
+   "input": "`﻿﻿s1é﻿ ﻿",
+   "output": "`﻿﻿s1é"
+  },
+  {
+   "input": "` {\nx﻿``é1J﻿`😀o\nxjé ",
+   "output": "` {\nx﻿``é1J﻿`😀o\nxjé"
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "\t\n1\t `11` `1\rn js1`Jxn ",
+   "output": "1\t `11` `1\rn js1`Jxn"
+  },
+  {
+   "input": "  \nx` éx \n` }\t`xJ{` \r\t\n",
+   "output": "x` éx \n` }\t`xJ{`"
+  },
+  {
+   "input": "`nxs`J\n}é`o    ",
+   "output": "`nxs`J\n}é`o"
+  },
+  {
+   "input": "o😀n`\r`n\n\r{o\r1{ox😀\ns",
+   "output": "o😀n`\r`n\n\r{o\r1{ox😀\ns"
+  },
+  {
+   "input": "`}J\n1s  \t`1és",
+   "output": "`}J\n1s  \t`1és"
+  },
+  {
+   "input": "`1\rJ1\nn1\r﻿{ \njJ\n s`}{J`",
+   "output": "`1\rJ1\nn1\r﻿{ \njJ\n s`}{J`"
+  },
+  {
+   "input": "😀﻿1jj`\r﻿n﻿\n`",
+   "output": "😀﻿1jj`\r﻿n﻿\n`"
+  },
+  {
+   "input": "`\n`😀﻿\rxé`\to`\t`j`o  J s{",
+   "output": "`\n`😀﻿\rxé`\to`\t`j`o  J s{"
+  },
+  {
+   "input": "\r xn}é`\nn\non\t}éo \n",
+   "output": "xn}é`\nn\non\t}éo"
+  },
+  {
+   "input": "x `{`1s",
+   "output": "x `{`1s"
+  },
+  {
+   "input": "o`}😀\no",
+   "output": "o`}😀\no"
+  },
+  {
+   "input": "{o`1Jn   \t\n \n\rj{",
+   "output": "{o`1Jn   \t\n \n\rj{"
+  },
+  {
+   "input": "j﻿}\né {`n`j`😀1😀j",
+   "output": "j﻿}\né {`n`j`😀1😀j"
+  },
+  {
+   "input": "`}} \t",
+   "output": "`}}"
+  },
+  {
+   "input": "` J \t\njj",
+   "output": "` J \t\njj"
+  },
+  {
+   "input": "😀`J\t﻿éx\n\n 😀n\t1",
+   "output": "😀`J\t﻿éx\n\n 😀n\t1"
+  },
+  {
+   "input": " `J`x1so `",
+   "output": "`J`x1so `"
+  },
+  {
+   "input": "﻿`é ``\nso}\t\t",
+   "output": "`é ``\nso}"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "`s\nx}{\r\ré\n﻿Jo \r\n` \tsj",
+   "output": "`s\nx}{\r\ré\n﻿Jo \r\n` \tsj"
+  },
+  {
+   "input": "s﻿﻿ x\n` `\ns1ss",
+   "output": "s﻿﻿ x\n` `\ns1ss"
+  },
+  {
+   "input": "\n﻿😀\n`j`éjé\n`\noé{ ",
+   "output": "😀\n`j`éjé\n`\noé{"
+  },
+  {
+   "input": "x\r \nJ",
+   "output": "x\r \nJ"
+  },
+  {
+   "input": "}",
+   "output": "}"
+  },
+  {
+   "input": "\té\nJ \n\t1xJ  \noj\n\t J\r`",
+   "output": "é\nJ \n\t1xJ  \noj\n\t J\r`"
+  },
+  {
+   "input": "﻿\t😀 `o\réé\ns\nsé`",
+   "output": "😀 `o\réé\ns\nsé`"
+  },
+  {
+   "input": "```\r xo`1{jjs`xJn",
+   "output": "xo`1{jjs`xJn"
+  },
+  {
+   "input": "én1😀`o noj😀`éx",
+   "output": "én1😀`o noj😀`éx"
+  },
+  {
+   "input": "\tj\nn\t}J\r{\n﻿\tj",
+   "output": "j\nn\t}J\r{\n﻿\tj"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "sxj`o\r`\tn\r😀J😀 ",
+   "output": "sxj`o\r`\tn\r😀J😀"
+  },
+  {
+   "input": "{n{😀1`\tjj\r  J{éx `éo",
+   "output": "{n{😀1`\tjj\r  J{éx `éo"
+  },
+  {
+   "input": "\n😀`\n\nnn1{é`{o1😀 no\t😀",
+   "output": "😀`\n\nnn1{é`{o1😀 no\t😀"
+  },
+  {
+   "input": "`J``é\n\to\n`J 😀n  Jx",
+   "output": "`J``é\n\to\n`J 😀n  Jx"
+  },
+  {
+   "input": "\no",
+   "output": "o"
+  },
+  {
+   "input": "jJ\r﻿ s \n",
+   "output": "jJ\r﻿ s"
+  },
+  {
+   "input": "}",
+   "output": "}"
+  },
+  {
+   "input": "Jn\rx}}1JJ😀}😀`\rjé `o\nj`",
+   "output": "Jn\rx}}1JJ😀}😀`\rjé `o\nj`"
+  },
+  {
+   "input": "😀o 😀}`` }\r\n}J\n{\nn``é{\t",
+   "output": "😀o 😀}`` }\r\n}J\n{\nn``é{"
+  },
+  {
+   "input": "`JJ 1`﻿x`}}`",
+   "output": "`JJ 1`﻿x`}}`"
+  },
+  {
+   "input": "1\n`\tn😀J1`😀😀`",
+   "output": "1\n`\tn😀J1`😀😀`"
+  },
+  {
+   "input": "\to  ooj",
+   "output": "o  ooj"
+  },
+  {
+   "input": "Jx😀{n s` `n \t``\r",
+   "output": "Jx😀{n s` `n \t``"
+  },
+  {
+   "input": "jo`",
+   "output": "jo`"
+  },
+  {
+   "input": "J{ 😀 😀osx\r`😀",
+   "output": "J{ 😀 😀osx\r`😀"
+  },
+  {
+   "input": "oo` }`n😀j😀\r\n",
+   "output": "oo` }`n😀j😀"
+  },
+  {
+   "input": "` j ` `s`\n``",
+   "output": "` j ` `s`\n``"
+  },
+  {
+   "input": "`J\ts`é{  }`J\tJ😀",
+   "output": "`J\ts`é{  }`J\tJ😀"
+  },
+  {
+   "input": " ",
+   "output": ""
+  },
+  {
+   "input": "x\n j\n{é}",
+   "output": "x\n j\n{é}"
+  },
+  {
+   "input": "﻿oJ\n``\t😀\n\r o   oJJ😀}j",
+   "output": "oJ\n``\t😀\n\r o   oJJ😀}j"
+  },
+  {
+   "input": "é}}}\n}\n ",
+   "output": "é}}}\n}"
+  },
+  {
+   "input": " éx﻿s`\r",
+   "output": "éx﻿s`"
+  },
+  {
+   "input": "  \r`os\n\n\r 😀`sx",
+   "output": "`os\n\n\r 😀`sx"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "﻿ns11 } ﻿é{`JJ1\r`n ﻿",
+   "output": "ns11 } ﻿é{`JJ1\r`n"
+  },
+  {
+   "input": "ns`{sJ`{J`s {J ",
+   "output": "ns`{sJ`{J`s {J"
+  },
+  {
+   "input": "\n",
+   "output": ""
+  },
+  {
+   "input": "\t`o",
+   "output": "`o"
+  },
+  {
+   "input": "sé\rn\tn}\no}jé\t",
+   "output": "sé\rn\tn}\no}jé"
+  },
+  {
+   "input": " 1﻿1J}j😀é`xj﻿é",
+   "output": "1﻿1J}j😀é`xj﻿é"
+  },
+  {
+   "input": "﻿x {nJés}{é﻿J\r\tJ﻿ xé\t",
+   "output": "x {nJés}{é﻿J\r\tJ﻿ xé"
+  },
+  {
+   "input": "} }{\r`é",
+   "output": "} }{\r`é"
+  },
+  {
+   "input": " é😀",
+   "output": "é😀"
+  },
+  {
+   "input": "o``s` nn😀 😀\r\n",
+   "output": "o``s` nn😀 😀"
+  },
+  {
+   "input": "1ox `o\r\r x\ns 😀 éx\nx``",
+   "output": "1ox `o\r\r x\ns 😀 éx\nx``"
+  },
+  {
+   "input": "﻿s{  }",
+   "output": "s{  }"
+  },
+  {
+   "input": "﻿\no 11j\nésnj",
+   "output": "o 11j\nésnj"
+  },
+  {
+   "input": "\néx\n \ro{ \r}J\né﻿sxJ` \n ",
+   "output": "éx\n \ro{ \r}J\né﻿sxJ`"
+  },
+  {
+   "input": " n😀😀é 😀\tJ}﻿",
+   "output": "n😀😀é 😀\tJ}"
+  },
+  {
+   "input": "s`﻿ xs}s",
+   "output": "s`﻿ xs}s"
+  },
+  {
+   "input": " } 1é\nx`",
+   "output": "} 1é\nx`"
+  },
+  {
+   "input": "oJ s1",
+   "output": "oJ s1"
+  },
+  {
+   "input": "J😀j\téJo ",
+   "output": "J😀j\téJo"
+  },
+  {
+   "input": "no`﻿`😀nj\r😀\n`\n﻿ \r ",
+   "output": "no`﻿`😀nj\r😀\n`"
+  },
+  {
+   "input": "``1 j😀`}  1`﻿\t{é{`n`{n}",
+   "output": "``1 j😀`}  1`﻿\t{é{`n`{n}"
+  },
+  {
+   "input": "`` {\t",
+   "output": "`` {"
+  },
+  {
+   "input": "\n`﻿ nno`s\n\n `}﻿n﻿x\r1",
+   "output": "`﻿ nno`s\n\n `}﻿n﻿x\r1"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "séo`  ﻿\n`\té`é`j\né 😀 j`",
+   "output": "séo`  ﻿\n`\té`é`j\né 😀 j`"
+  },
+  {
+   "input": "``o`s",
+   "output": "``o`s"
+  },
+  {
+   "input": "\r`\téo``s\ré`1\to`nj{\rn`\t",
+   "output": "`\téo``s\ré`1\to`nj{\rn`"
+  },
+  {
+   "input": "`\t}`sn﻿\no`J`és\rj😀\no é",
+   "output": "`\t}`sn﻿\no`J`és\rj😀\no é"
+  },
+  {
+   "input": " é`😀j😀1éoJx}o j\nsJJsn\t",
+   "output": "é`😀j😀1éoJx}o j\nsJJsn"
+  },
+  {
+   "input": "{xj \r1`\t{`1n\n  jso `é1\n",
+   "output": "{xj \r1`\t{`1n\n  jso `é1"
+  },
+  {
+   "input": "`` \r`s1 \rx`éoJs1 o\nj",
+   "output": "`` \r`s1 \rx`éoJs1 o\nj"
+  },
+  {
+   "input": "`o j1\rx`\nn﻿é{s﻿``J\n`\t`",
+   "output": "`o j1\rx`\nn﻿é{s﻿``J\n`\t`"
+  },
+  {
+   "input": "{😀j",
+   "output": "{😀j"
+  },
+  {
+   "input": "noJ o\nxé\n{o😀 é\t😀j` J{",
+   "output": "noJ o\nxé\n{o😀 é\t😀j` J{"
+  },
+  {
+   "input": "j😀 \t\ts`﻿﻿\rx`{\r\t😀x}",
+   "output": "j😀 \t\ts`﻿﻿\rx`{\r\t😀x}"
+  },
+  {
+   "input": "\né\n﻿\n `é` \r{j é",
+   "output": "é\n﻿\n `é` \r{j é"
+  },
+  {
+   "input": "` n\r\t`{\n}`😀\t\n nn",
+   "output": "` n\r\t`{\n}`😀\t\n nn"
+  },
+  {
+   "input": "x",
+   "output": "x"
+  },
+  {
+   "input": " \r",
+   "output": ""
+  },
+  {
+   "input": "😀\nj`\r}\nJ",
+   "output": "😀\nj`\r}\nJ"
+  },
+  {
+   "input": " {j😀J \né}😀 1jJ} é1`",
+   "output": "{j😀J \né}😀 1jJ} é1`"
+  },
+  {
+   "input": " n`😀`😀1ns\rj",
+   "output": "n`😀`😀1ns\rj"
+  },
+  {
+   "input": " x\no`﻿}`\né",
+   "output": "x\no`﻿}`\né"
+  },
+  {
+   "input": "s1`jé\rnJ😀`jj1 j1n1 n\t\tJ",
+   "output": "s1`jé\rnJ😀`jj1 j1n1 n\t\tJ"
+  },
+  {
+   "input": "jsxo\r﻿`nsj``J{o\rJ j﻿J ",
+   "output": "jsxo\r﻿`nsj``J{o\rJ j﻿J"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "oéx`{xoo\r }éx",
+   "output": "oéx`{xoo\r }éx"
+  },
+  {
+   "input": "\t`s\n1}J\n 1xo﻿}x\n\t😀",
+   "output": "`s\n1}J\n 1xo﻿}x\n\t😀"
+  },
+  {
+   "input": "{{oJéoén{} 😀x﻿`és`",
+   "output": "{{oJéoén{} 😀x﻿`és`"
+  },
+  {
+   "input": "1o `﻿`\r`  n\r\n\t\nJoé﻿ns",
+   "output": "1o `﻿`\r`  n\r\n\t\nJoé﻿ns"
+  },
+  {
+   "input": "}\ts",
+   "output": "}\ts"
+  },
+  {
+   "input": "`",
+   "output": "`"
+  },
+  {
+   "input": "`\t\né\r\né😀1  \nxn  {xo",
+   "output": "`\t\né\r\né😀1  \nxn  {xo"
+  },
+  {
+   "input": "J}  n\n﻿﻿﻿xj}",
+   "output": "J}  n\n﻿﻿﻿xj}"
+  },
+  {
+   "input": "s ﻿ ",
+   "output": "s"
+  },
+  {
+   "input": "\n",
+   "output": ""
+  },
+  {
+   "input": "`oJo  \r ` \n\n J }o\t😀 ",
+   "output": "`oJo  \r ` \n\n J }o\t😀"
+  },
+  {
+   "input": " j `\r\n\n`",
+   "output": "j `\r\n\n`"
+  },
+  {
+   "input": "﻿j😀\r😀x﻿ `\n``o",
+   "output": "j😀\r😀x﻿ `\n``o"
+  },
+  {
+   "input": "j `{ \r",
+   "output": "j `{"
+  },
+  {
+   "input": "}﻿n j\t\t\r",
+   "output": "}﻿n j"
+  },
+  {
+   "input": "}  s}xJ😀😀\n` `",
+   "output": "}  s}xJ😀😀\n` `"
+  },
+  {
+   "input": " ` ",
+   "output": "`"
+  },
+  {
+   "input": "nj\t\r`😀1",
+   "output": "nj\t\r`😀1"
+  },
+  {
+   "input": " 1ésjno",
+   "output": "1ésjno"
+  },
+  {
+   "input": "n",
+   "output": "n"
+  },
+  {
+   "input": "`",
+   "output": "`"
+  },
+  {
+   "input": "J{J j\t\n\rJé\n J",
+   "output": "J{J j\t\n\rJé\n J"
+  },
+  {
+   "input": "﻿{} ",
+   "output": "{}"
+  },
+  {
+   "input": "}x`n",
+   "output": "}x`n"
+  },
+  {
+   "input": "n \n\r`\n`",
+   "output": "n \n\r`\n`"
+  },
+  {
+   "input": "né{o\n````",
+   "output": "né{o\n`"
+  },
+  {
+   "input": "`J\r`xJ`o{",
+   "output": "`J\r`xJ`o{"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "j}",
+   "output": "j}"
+  },
+  {
+   "input": "J{}jx`\n\no}\n`éo\n\to o`s",
+   "output": "J{}jx`\n\no}\n`éo\n\to o`s"
+  },
+  {
+   "input": "` Jsn`o{sJ\r\né\t\t o\n}`{n\n",
+   "output": "` Jsn`o{sJ\r\né\t\t o\n}`{n"
+  },
+  {
+   "input": "\n ",
+   "output": ""
+  },
+  {
+   "input": "}jn`n}`",
+   "output": "}jn`n}`"
+  },
+  {
+   "input": "j\t\n \n`}x\t",
+   "output": "j\t\n \n`}x"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "﻿\né \n \nj",
+   "output": "é \n \nj"
+  },
+  {
+   "input": "s`s﻿1 ",
+   "output": "s`s﻿1"
+  },
+  {
+   "input": "Jj1`o{﻿x``﻿s﻿xox{﻿\t",
+   "output": "Jj1`o{﻿x``﻿s﻿xox{"
+  },
+  {
+   "input": " \n1 ``é\néj\n",
+   "output": "1 ``é\néj"
+  },
+  {
+   "input": "j{\n\n}s`é😀😀\t`\t`",
+   "output": "j{\n\n}s`é😀😀\t`\t`"
+  },
+  {
+   "input": "n ",
+   "output": "n"
+  },
+  {
+   "input": "{\r\n\t éjé",
+   "output": "{\r\n\t éjé"
+  },
+  {
+   "input": "\n\rs`\r`\n\n`} Jé﻿`\n1`\tx",
+   "output": "s`\r`\n\n`} Jé﻿`\n1`\tx"
+  },
+  {
+   "input": "1 \r😀\r",
+   "output": "1 \r😀"
+  },
+  {
+   "input": "  oJ\rj`}\t`n",
+   "output": "oJ\rj`}\t`n"
+  },
+  {
+   "input": "`1s1os`",
+   "output": "`1s1os`"
+  },
+  {
+   "input": "\r\rjo1`o é",
+   "output": "jo1`o é"
+  },
+  {
+   "input": "{1 ﻿{ é`😀",
+   "output": "{1 ﻿{ é`😀"
+  },
+  {
+   "input": "\ts",
+   "output": "s"
+  },
+  {
+   "input": "xjJ }jjsJ}\njs\r}jj",
+   "output": "xjJ }jjsJ}\njs\r}jj"
+  },
+  {
+   "input": "o{😀`\r`nJn",
+   "output": "o{😀`\r`nJn"
+  },
+  {
+   "input": "`n\t\n﻿\rsoo1\tx J",
+   "output": "`n\t\n﻿\rsoo1\tx J"
+  },
+  {
+   "input": "`s",
+   "output": "`s"
+  },
+  {
+   "input": "{ `xJ﻿`` \n \t",
+   "output": "{ `xJ﻿``"
+  },
+  {
+   "input": "`s😀}o\njn\n﻿\nx\t",
+   "output": "`s😀}o\njn\n﻿\nx"
+  },
+  {
+   "input": "xo1``x}`{J\r﻿\nj`\rnJ\ron \t",
+   "output": "xo1``x}`{J\r﻿\nj`\rnJ\ron"
+  },
+  {
+   "input": "o  ",
+   "output": "o"
+  },
+  {
+   "input": "sjx\tos \n ",
+   "output": "sjx\tos"
+  },
+  {
+   "input": "x``\nxnoJoo\rx﻿`nn{ ",
+   "output": "x``\nxnoJoo\rx﻿`nn{"
+  },
+  {
+   "input": "}x`{n",
+   "output": "}x`{n"
+  },
+  {
+   "input": "😀{\n﻿\n\rn   \n\t 1`1\n﻿x",
+   "output": "😀{\n﻿\n\rn   \n\t 1`1\n﻿x"
+  },
+  {
+   "input": "` 😀😀j\n {j11{n}\t`﻿é",
+   "output": "` 😀😀j\n {j11{n}\t`﻿é"
+  },
+  {
+   "input": "\n`😀",
+   "output": "`😀"
+  },
+  {
+   "input": "`{ `\t1sé😀s ﻿  ",
+   "output": "`{ `\t1sé😀s"
+  },
+  {
+   "input": "x{{ox{o{on\n`\n{`{",
+   "output": "x{{ox{o{on\n`\n{`{"
+  },
+  {
+   "input": "` js\ro` Jné😀x`\n{` é",
+   "output": "` js\ro` Jné😀x`\n{` é"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "{﻿\n}`}1 \t` ",
+   "output": "{﻿\n}`}1 \t`"
+  },
+  {
+   "input": "{ n\rJ﻿\ts1`} ",
+   "output": "{ n\rJ﻿\ts1`}"
+  },
+  {
+   "input": "é\rj1``j  JJ😀😀`😀}",
+   "output": "é\rj1``j  JJ😀😀`😀}"
+  },
+  {
+   "input": "`é\no`\t😀 ",
+   "output": "`é\no`\t😀"
+  },
+  {
+   "input": "{1\tsé{n`😀",
+   "output": "{1\tsé{n`😀"
+  },
+  {
+   "input": "\r😀é on n\t}",
+   "output": "😀é on n\t}"
+  },
+  {
+   "input": "\n\to `s`\n {\tJ}😀s`oxs",
+   "output": "o `s`\n {\tJ}😀s`oxs"
+  },
+  {
+   "input": "1`{`é",
+   "output": "1`{`é"
+  },
+  {
+   "input": "J}1\t\té1`j1n1 {J} 1jns1",
+   "output": "J}1\t\té1`j1n1 {J} 1jns1"
+  },
+  {
+   "input": "én`o`",
+   "output": "én`o`"
+  },
+  {
+   "input": "```}😀x J﻿{xj \n😀{",
+   "output": "}😀x J﻿{xj \n😀{"
+  },
+  {
+   "input": "\r1`\rJs",
+   "output": "1`\rJs"
+  },
+  {
+   "input": "j o  `\njx}\njj\t é j\njj}s",
+   "output": "j o  `\njx}\njj\t é j\njj}s"
+  },
+  {
+   "input": "és  o{J```",
+   "output": "és  o{J"
+  },
+  {
+   "input": "n",
+   "output": "n"
+  },
+  {
+   "input": "﻿  \nJ\ré\r\t\no`}`\t1",
+   "output": "J\ré\r\t\no`}`\t1"
+  },
+  {
+   "input": "11s\né J s{ njx\n{1`\t`x",
+   "output": "11s\né J s{ njx\n{1`\t`x"
+  },
+  {
+   "input": " `  s ",
+   "output": "`  s"
+  },
+  {
+   "input": "\nn😀﻿   s{ `J éno",
+   "output": "n😀﻿   s{ `J éno"
+  },
+  {
+   "input": "\t ﻿\t😀o",
+   "output": "😀o"
+  },
+  {
+   "input": " \n `﻿}{",
+   "output": "`﻿}{"
+  },
+  {
+   "input": "{j s é\r",
+   "output": "{j s é"
+  },
+  {
+   "input": "so\t😀s",
+   "output": "so\t😀s"
+  },
+  {
+   "input": "x\ts{Jj﻿és\t`\n\n} \nJ{é",
+   "output": "x\ts{Jj﻿és\t`\n\n} \nJ{é"
+  },
+  {
+   "input": "J {J` \r ",
+   "output": "J {J`"
+  },
+  {
+   "input": "s{`\n{ }j ` \t{ é",
+   "output": "s{`\n{ }j ` \t{ é"
+  },
+  {
+   "input": "`o{J\n\n\rxJés`😀\n1 x x",
+   "output": "`o{J\n\n\rxJés`😀\n1 x x"
+  },
+  {
+   "input": "x`\nj﻿x`J1 \n﻿\r}\n}",
+   "output": "x`\nj﻿x`J1 \n﻿\r}\n}"
+  },
+  {
+   "input": "{1{`\n{\n{  jj} so \n}o {",
+   "output": "{1{`\n{\n{  jj} so \n}o {"
+  },
+  {
+   "input": "1n1x\t\n `o \r",
+   "output": "1n1x\t\n `o"
+  },
+  {
+   "input": " \no😀 s`é\r1{o\nJx",
+   "output": "o😀 s`é\r1{o\nJx"
+  },
+  {
+   "input": "}{1{ \t😀😀é1x😀",
+   "output": "}{1{ \t😀😀é1x😀"
+  },
+  {
+   "input": "\n`😀1`J s `\t\n\rné",
+   "output": "`😀1`J s `\t\n\rné"
+  },
+  {
+   "input": "\nx{   \n  😀 jn\r\r😀j\n{s`\r",
+   "output": "x{   \n  😀 jn\r\r😀j\n{s`"
+  },
+  {
+   "input": "😀1`﻿é\t\rJ```﻿j { 😀o1J",
+   "output": "😀1`﻿é\t\rJ```﻿j { 😀o1J"
+  },
+  {
+   "input": "{jj\n\té  n{ \n\n`{ sésn ` ",
+   "output": "{jj\n\té  n{ \n\n`{ sésn `"
+  },
+  {
+   "input": "1é o",
+   "output": "1é o"
+  },
+  {
+   "input": "\r\r",
+   "output": ""
+  },
+  {
+   "input": "oo\r`}",
+   "output": "oo\r`}"
+  },
+  {
+   "input": " s \nJn{\t} \n1😀`\t 1`x`\t ",
+   "output": "s \nJn{\t} \n1😀`\t 1`x`"
+  },
+  {
+   "input": "` x   \n",
+   "output": "` x"
+  },
+  {
+   "input": "{` `s\n}  }j😀\t😀J😀}",
+   "output": "{` `s\n}  }j😀\t😀J😀}"
+  },
+  {
+   "input": "j\n x\t😀oé\r1",
+   "output": "j\n x\t😀oé\r1"
+  },
+  {
+   "input": "J{ns﻿1\n j `  o}J ",
+   "output": "J{ns﻿1\n j `  o}J"
+  },
+  {
+   "input": "\tn 😀nj",
+   "output": "n 😀nj"
+  },
+  {
+   "input": "﻿  o",
+   "output": "o"
+  },
+  {
+   "input": "`J}``\n",
+   "output": "`J}``"
+  },
+  {
+   "input": "é o😀`n\n😀}﻿`",
+   "output": "é o😀`n\n😀}﻿`"
+  },
+  {
+   "input": "﻿\tJ😀﻿😀J1",
+   "output": "J😀﻿😀J1"
+  },
+  {
+   "input": "\t}ss\r\ténx\n`\nn\n\ts",
+   "output": "}ss\r\ténx\n`\nn\n\ts"
+  },
+  {
+   "input": "s`xJsnn  \r😀n  \n`\nn}",
+   "output": "s`xJsnn  \r😀n  \n`\nn}"
+  },
+  {
+   "input": "\rj \n\té",
+   "output": "j \n\té"
+  },
+  {
+   "input": "`﻿😀\n }",
+   "output": "`﻿😀\n }"
+  },
+  {
+   "input": "o é1é`﻿\t\nxns\t 😀x😀",
+   "output": "o é1é`﻿\t\nxns\t 😀x😀"
+  },
+  {
+   "input": "x`ns x`\né\r \r}﻿és﻿J",
+   "output": "x`ns x`\né\r \r}﻿és﻿J"
+  },
+  {
+   "input": "j\rn\n  \rs﻿oss ",
+   "output": "j\rn\n  \rs﻿oss"
+  },
+  {
+   "input": " n}}s`o``😀  JJ\n\n{{xn}`",
+   "output": "n}}s`o``😀  JJ\n\n{{xn}`"
+  },
+  {
+   "input": "﻿s1😀\ré﻿`o﻿\t﻿",
+   "output": "s1😀\ré﻿`o"
+  },
+  {
+   "input": "`x s```1`é \n}`\r `",
+   "output": "`x s```1`é \n}`\r `"
+  },
+  {
+   "input": "\nj}s1😀",
+   "output": "j}s1😀"
+  },
+  {
+   "input": "xJsn😀 ``😀\r\n",
+   "output": "xJsn😀 ``😀"
+  },
+  {
+   "input": "xs}J` ` xj",
+   "output": "xs}J` ` xj"
+  },
+  {
+   "input": "` `n",
+   "output": "` `n"
+  },
+  {
+   "input": " {`é éonx n`\ns\ts` ",
+   "output": "{`é éonx n`\ns\ts`"
+  },
+  {
+   "input": " ﻿}﻿`x} `x\tsjé😀`o",
+   "output": "}﻿`x} `x\tsjé😀`o"
+  },
+  {
+   "input": "  o}\n`1{}﻿\t😀﻿😀\n``\n",
+   "output": "o}\n`1{}﻿\t😀﻿😀\n``"
+  },
+  {
+   "input": "s}js`\n`﻿😀 `\n",
+   "output": "s}js`\n`﻿😀 `"
+  },
+  {
+   "input": "",
+   "output": ""
+  },
+  {
+   "input": "\n`1\r  \né  ",
+   "output": "`1\r  \né"
+  },
+  {
+   "input": "  ",
+   "output": ""
+  },
+  {
+   "input": "}﻿xs{\t{﻿`{1jj😀`﻿1  ",
+   "output": "}﻿xs{\t{﻿`{1jj😀`﻿1"
+  },
+  {
+   "input": "j``}n😀s\r",
+   "output": "j``}n😀s"
+  },
+  {
+   "input": "\n{Jj`ox Jx\t",
+   "output": "{Jj`ox Jx"
+  },
+  {
+   "input": " ﻿\r`\t\n{`J}\r\néJ",
+   "output": "`\t\n{`J}\r\néJ"
+  },
+  {
+   "input": "\n{  sé 😀s\n1j\t\r} \n{n`\t",
+   "output": "{  sé 😀s\n1j\t\r} \n{n`"
+  },
+  {
+   "input": "x\n﻿oé}😀﻿`{`\tJ",
+   "output": "x\n﻿oé}😀﻿`{`\tJ"
+  },
+  {
+   "input": " }`J{😀s",
+   "output": "}`J{😀s"
+  },
+  {
+   "input": "😀 \n\n1jJé﻿x1{ ",
+   "output": "😀 \n\n1jJé﻿x1{"
+  }
+ ]
+}
